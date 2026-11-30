@@ -1,0 +1,10 @@
+{
+    "skill_id": "S05_O2_C2_Skill_sub_Gen_007_L02",
+    "name": "单次互补留空试探算子",
+    "baseline_problem": "父代码第32-56行逐机器贪心分配任务，仅按total_time、downstream_shortage、slack、delay_rate排序，从未使用can_strategically_wait和next_event。在齐套充足（所有downstream_shortage为零）的常见状态下，机器会立即加工非关键任务，可能错过仅需短暂等待即可获得的零换模或互补件机会，造成不必要的换模或延后关键件生产。",
+    "modification_site": "在第29行后插入全局变量wait_used控制全仿真至多一次等待；在第35行获取candidates后，新增等待判断分支：当can_strategically_wait且next_event存在且wait_used为False时，若机器无零换模任务且所有候选downstream_shortage为零且最小slack>time_gap+最小total_time且time_gap<0.5*最小total_time，则设wait_used=True并continue（该机器等待），否则沿用原排序逻辑。",
+    "hypothesis": "通过限制至多一次短时等待（仅当互补件短缺为零且等待风险低时），预期能降低换模成本（因等待可能迎来零换模任务）并避免第5代多次等待导致的延期和仓储飙升；总成本有望下降1-3%。",
+    "avoid_repeat": "与第2/4代等价失败的区别：本次等待条件可在父路径上触发（time=17.6 D2满足所有阈值）且wait_used全局限制确保行为改变；与第3/6代仓储成本上升的区别：本次仅一次短等待，不引起大量提前完工，仓储副作用可控；与第5代大量等待的区别：全局限制单次等待且加严条件（time_gap<0.5*min_total），避免连续空闲。",
+    "description": "状态依赖：当前所有ready_jobs的downstream_shortage均为0（无互补短缺）时试探留空一次；动作规则：先在每台机器上检查零换模（有则直接分配），否则评估等待条件，若满足且全局未使用过等待则跳过该机器；否则按原SPT+shortage+slack+delay_rate排序分配。全局wait_used变量确保全仿真仅执行一次等待。",
+    "applicable_scenarios": "适用于部装齐套充足（无下游短缺）、机器空闲但候选任务均需换模且slack充裕、下一事件间隙很短（<0.5倍最短加工时间）的决策时刻。"
+}

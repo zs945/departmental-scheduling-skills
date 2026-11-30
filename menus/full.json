@@ -1,0 +1,822 @@
+{
+  "procurement": [
+    {
+      "slot": 1,
+      "skill_name": "S02_O1_C2_Skill_procurement_Gen_001_L02",
+      "routing_id": "0d4019f493fd1348",
+      "sha256": "0d4019f493fd1348dbead1856f301ba256bc4b725fd41d7fe3cc344b65af884b",
+      "path": "library/procurement/0d4019f493fd1348/logic.py"
+    },
+    {
+      "slot": 2,
+      "skill_name": "S01_O1_C1_Skill_procurement_Gen_009_L01",
+      "routing_id": "172a0d3f25974b54",
+      "sha256": "172a0d3f25974b54ae82387f4fb46ee607d7eb9c902d3963b84c0d82581a94a1",
+      "path": "library/procurement/172a0d3f25974b54/logic.py"
+    },
+    {
+      "slot": 3,
+      "skill_name": "S05_O2_C2_Skill_procurement_Gen_001_L01_v1_8310",
+      "routing_id": "20de263cca17c32c",
+      "sha256": "20de263cca17c32ce3151c0ca9d8a0e5a6055870cb89ede89518875a3ddbc0d7",
+      "path": "library/procurement/20de263cca17c32c/logic.py"
+    },
+    {
+      "slot": 4,
+      "skill_name": "init_procurement",
+      "routing_id": "39062fa2ccb86c6a",
+      "sha256": "39062fa2ccb86c6a9f0f096910691e14037ed4325e33c854f6a4dd0e4637e16c",
+      "path": "library/procurement/39062fa2ccb86c6a/logic.py"
+    },
+    {
+      "slot": 5,
+      "skill_name": "S02_O1_C2_Skill_procurement_Gen_001_L10",
+      "routing_id": "443b664e7cc48823",
+      "sha256": "443b664e7cc48823aeea96f085a14703bb525c75d7a599f8123fb70bbf29d0e6",
+      "path": "library/procurement/443b664e7cc48823/logic.py"
+    },
+    {
+      "slot": 6,
+      "skill_name": "S06_O2_C3_Skill_procurement_Gen_001_L09_v1_4938",
+      "routing_id": "4c1ab20a087808f5",
+      "sha256": "4c1ab20a087808f55bf7c54be050de05bf28588971ba48a56e36f68d140abf6d",
+      "path": "library/procurement/4c1ab20a087808f5/logic.py"
+    },
+    {
+      "slot": 7,
+      "skill_name": "S06_O2_C3_Skill_procurement_Gen_008_L07",
+      "routing_id": "7480c29fc14569a3",
+      "sha256": "7480c29fc14569a339cf65c66a1264c2fc0ae1dbd774881282e157772def1ecc",
+      "path": "library/procurement/7480c29fc14569a3/logic.py"
+    },
+    {
+      "slot": 8,
+      "skill_name": "S02_O1_C2_Skill_procurement_Gen_001_L08",
+      "routing_id": "8c8919b981253a34",
+      "sha256": "8c8919b981253a34baad39876a8db866b8bea2ed61a125ee81057957351a0fa0",
+      "path": "library/procurement/8c8919b981253a34/logic.py"
+    },
+    {
+      "slot": 9,
+      "skill_name": "S01_O1_C1_Skill_procurement_Gen_001_Cycle_001_Attempt_01_v1_3886",
+      "routing_id": "aec7bc41d9700fbb",
+      "sha256": "aec7bc41d9700fbb49737dc81ca5067908bc5a9b535bc6ad2f56d1bc2e8c479a",
+      "path": "library/procurement/aec7bc41d9700fbb/logic.py"
+    },
+    {
+      "slot": 10,
+      "skill_name": "S05_O2_C2_Skill_procurement_Gen_001_L03_v1_3054",
+      "routing_id": "b3b889a1bbdb3a86",
+      "sha256": "b3b889a1bbdb3a86808a30c2a0694901d991eb17789a84b5479ac2170b88d63f",
+      "path": "library/procurement/b3b889a1bbdb3a86/logic.py"
+    },
+    {
+      "slot": 11,
+      "skill_name": "S02_O1_C2_Skill_procurement_Gen_001_L01",
+      "routing_id": "bf98155b0ca91764",
+      "sha256": "bf98155b0ca917641cdfbc65d813ad6826a40d5b39c99a1c95975bf639c34807",
+      "path": "library/procurement/bf98155b0ca91764/logic.py"
+    },
+    {
+      "slot": 12,
+      "skill_name": "S09_O3_C3_Skill_procurement_Gen_001_L05",
+      "routing_id": "d99675ac319e55c9",
+      "sha256": "d99675ac319e55c98a21341ba915c2ce86f3efbaae8b9c68c7a22b9f6b3644f7",
+      "path": "library/procurement/d99675ac319e55c9/logic.py"
+    },
+    {
+      "slot": 13,
+      "skill_name": "S06_O2_C3_Skill_procurement_Gen_008_L09",
+      "routing_id": "dc40d3e7a759473f",
+      "sha256": "dc40d3e7a759473f88dbcd6413f6948a44f794d6c490640467e9ed904224e7b3",
+      "path": "library/procurement/dc40d3e7a759473f/logic.py"
+    },
+    {
+      "slot": 14,
+      "skill_name": "S02_O1_C2_Skill_procurement_Gen_001_L03",
+      "routing_id": "fc14c9827639c3c5",
+      "sha256": "fc14c9827639c3c52bb3020dae466374313b62ef6aadeafb1f0ca77d8d1e668b",
+      "path": "library/procurement/fc14c9827639c3c5/logic.py"
+    },
+    {
+      "slot": 15,
+      "skill_name": "procurement_kit_value_eight",
+      "routing_id": "92639439a1080aeb",
+      "sha256": "92639439a1080aeba38e8aec6fca1b45207ee269d54634c2c1e1418752b37d65",
+      "path": "library/procurement/92639439a1080aeb/logic.py"
+    },
+    {
+      "slot": 16,
+      "skill_name": "procurement_kit_value_sixteen",
+      "routing_id": "d8344de6fb0e8113",
+      "sha256": "d8344de6fb0e8113d71de10591538cec349db891f3e86941469309db06e1a0f5",
+      "path": "library/procurement/d8344de6fb0e8113/logic.py"
+    },
+    {
+      "slot": 17,
+      "skill_name": "procurement_staged_raw_materials",
+      "routing_id": "d0ab87d7ec25e348",
+      "sha256": "d0ab87d7ec25e3482ce00ba09d4985ed8b8f26ff370a8a623b61f0ef07867174",
+      "path": "library/procurement/d0ab87d7ec25e348/logic.py"
+    },
+    {
+      "slot": 18,
+      "skill_name": "procurement_wave_two_instances",
+      "routing_id": "3eace8b9c88f8022",
+      "sha256": "3eace8b9c88f80224190ad385b5e39932ecf182e8cdd95f7fab005b9cc463222",
+      "path": "library/procurement/3eace8b9c88f8022/logic.py"
+    },
+    {
+      "slot": 19,
+      "skill_name": "procurement_upgrade_budget_high",
+      "routing_id": "4c00008903895804",
+      "sha256": "4c00008903895804116a050f00d792355440813ebd1ecf18a2d4fb69dbf877b2",
+      "path": "library/procurement/4c00008903895804/logic.py"
+    },
+    {
+      "slot": 20,
+      "skill_name": "pareto_delay_procurement",
+      "routing_id": "f6f5d48bf804f3d2",
+      "sha256": "f6f5d48bf804f3d20f99700818ddda9114568e4422f1167bb971b9436df10669",
+      "path": "library/procurement/f6f5d48bf804f3d2/logic.py"
+    },
+    {
+      "slot": 21,
+      "skill_name": "pareto_storage_procurement",
+      "routing_id": "43e1fe1848c84362",
+      "sha256": "43e1fe1848c843627d6cdc1508824ec19f75e50591b1141f709977338284fb59",
+      "path": "library/procurement/43e1fe1848c84362/logic.py"
+    },
+    {
+      "slot": 22,
+      "skill_name": "pareto_balanced_procurement_eaf8ee16",
+      "routing_id": "eaf8ee16064de00e",
+      "sha256": "eaf8ee16064de00eb05ff4b37b7244170062897f829d2ef911c476baec3ad9cb",
+      "path": "library/procurement/eaf8ee16064de00e/logic.py"
+    },
+    {
+      "slot": 23,
+      "skill_name": "pareto_delay_procurement_cf83a525",
+      "routing_id": "cf83a52549c0e85a",
+      "sha256": "cf83a52549c0e85a34cb734055762b63ad511b9c3fa5c729806f2c935617a638",
+      "path": "library/procurement/cf83a52549c0e85a/logic.py"
+    },
+    {
+      "slot": 24,
+      "skill_name": "procurement_instance_supply_tree",
+      "routing_id": "1f79e07f5f66df03",
+      "sha256": "98cf43922963e1a4a1acd9e0950f781134bb64f03971c51dc0f10de156f4129d",
+      "path": "library/procurement/1f79e07f5f66df03/logic.py"
+    },
+    {
+      "slot": 25,
+      "skill_name": "procurement_instance_kit_tradeoff",
+      "routing_id": "0033117fafa451ba",
+      "sha256": "0033117fafa451ba0cac900ea6dae12ba280cb26972a7a785f02748b6c20387f",
+      "path": "library/procurement/0033117fafa451ba/logic.py"
+    }
+  ],
+  "sub": [
+    {
+      "slot": 1,
+      "skill_name": "S07_O3_C1_Skill_sub_Gen_008_L02",
+      "routing_id": "0d1364dec6487b31",
+      "sha256": "0d1364dec6487b316f57a8cc2d4c42ea065453e211eda6d8f05444d4d91bf75b",
+      "path": "library/sub/0d1364dec6487b31/logic.py"
+    },
+    {
+      "slot": 2,
+      "skill_name": "S06_O2_C3_Skill_sub_Gen_009_L02_v1_8306",
+      "routing_id": "105fe87834e52606",
+      "sha256": "105fe87834e526064f968c0ccf8e9897c7e6145f97c335f8499307fd3d7af60e",
+      "path": "library/sub/105fe87834e52606/logic.py"
+    },
+    {
+      "slot": 3,
+      "skill_name": "S02_O1_C2_Skill_sub_Gen_005_L01",
+      "routing_id": "1e12aed989421e9c",
+      "sha256": "1e12aed989421e9cf8fb373c683bce19e97668a5560b9d967f1413577ff7ebe4",
+      "path": "library/sub/1e12aed989421e9c/logic.py"
+    },
+    {
+      "slot": 4,
+      "skill_name": "S06_O2_C3_Skill_sub_Gen_002_L06_v1_5500",
+      "routing_id": "22aa419ddf3e1fc6",
+      "sha256": "22aa419ddf3e1fc6376bd3403255fdd85b4bff2238a47e1d12535f6935bffbec",
+      "path": "library/sub/22aa419ddf3e1fc6/logic.py"
+    },
+    {
+      "slot": 5,
+      "skill_name": "S02_O1_C2_Skill_sub_Gen_002_L10",
+      "routing_id": "2d1b86e8140d5b24",
+      "sha256": "2d1b86e8140d5b243f7f628f992bbf5fc2848954b3fbaeb2ad4805d7f2198f72",
+      "path": "library/sub/2d1b86e8140d5b24/logic.py"
+    },
+    {
+      "slot": 6,
+      "skill_name": "S09_O3_C3_Skill_sub_Gen_005_L09_v1_3274",
+      "routing_id": "3e52bafaf64af0ac",
+      "sha256": "3e52bafaf64af0ac1659e0294d156abac224a2feb6b657d699c4b8f4b768dc19",
+      "path": "library/sub/3e52bafaf64af0ac/logic.py"
+    },
+    {
+      "slot": 7,
+      "skill_name": "S09_O3_C3_Skill_sub_Gen_005_L08_v1_6548",
+      "routing_id": "40016937298a2b36",
+      "sha256": "40016937298a2b363e45dd446534e0a573a8c99837b0a7b094b64c846d392c89",
+      "path": "library/sub/40016937298a2b36/logic.py"
+    },
+    {
+      "slot": 8,
+      "skill_name": "S07_O3_C1_Skill_sub_Gen_010_L07_v1_9510",
+      "routing_id": "44cb80815a3f337d",
+      "sha256": "44cb80815a3f337dceaa010dae67597b000b5afa7f723b77e2f97806b0bf498f",
+      "path": "library/sub/44cb80815a3f337d/logic.py"
+    },
+    {
+      "slot": 9,
+      "skill_name": "S07_O3_C1_Skill_sub_Gen_002_L06_v1_3882",
+      "routing_id": "58786a61e8e08338",
+      "sha256": "58786a61e8e083382c42a12b0b686973adc3172d733c556125b2e88cca627acb",
+      "path": "library/sub/58786a61e8e08338/logic.py"
+    },
+    {
+      "slot": 10,
+      "skill_name": "S05_O2_C2_Skill_sub_Gen_002_L07_v1_8901",
+      "routing_id": "666faa1bb8a199ce",
+      "sha256": "666faa1bb8a199ce2de186556684bfb582d189d969962eb83cbc33d225116e7f",
+      "path": "library/sub/666faa1bb8a199ce/logic.py"
+    },
+    {
+      "slot": 11,
+      "skill_name": "S02_O1_C2_Skill_sub_Gen_005_L04",
+      "routing_id": "6fb2518e1003694c",
+      "sha256": "6fb2518e1003694c6917b1dfa0da413e904fe76514285c7b9cf1961eacb4166b",
+      "path": "library/sub/6fb2518e1003694c/logic.py"
+    },
+    {
+      "slot": 12,
+      "skill_name": "S04_O2_C1_Skill_sub_Gen_007_L06",
+      "routing_id": "7aba943fc7b3d93a",
+      "sha256": "7aba943fc7b3d93a74450e3b4bd03f060766b4b3a680083bd60d0e840c64ef17",
+      "path": "library/sub/7aba943fc7b3d93a/logic.py"
+    },
+    {
+      "slot": 13,
+      "skill_name": "S08_O3_C2_Skill_sub_Gen_008_L05",
+      "routing_id": "7ad0f851f7b16d83",
+      "sha256": "7ad0f851f7b16d83141361587fcbad39a006a4f18ae942e580840d098cc8775e",
+      "path": "library/sub/7ad0f851f7b16d83/logic.py"
+    },
+    {
+      "slot": 14,
+      "skill_name": "S09_O3_C3_Skill_sub_Gen_005_L01_v1_7210",
+      "routing_id": "8249872c9bb9acb5",
+      "sha256": "8249872c9bb9acb5e1fd23d0309248a0eb976f0e9a351461d2359ead36d653f0",
+      "path": "library/sub/8249872c9bb9acb5/logic.py"
+    },
+    {
+      "slot": 15,
+      "skill_name": "S02_O1_C2_Skill_sub_Gen_005_L05",
+      "routing_id": "88246bb7dce9e2ee",
+      "sha256": "88246bb7dce9e2eead12ddcbc1bc51030c07dc30c847ddb0a67c74b14b77cda4",
+      "path": "library/sub/88246bb7dce9e2ee/logic.py"
+    },
+    {
+      "slot": 16,
+      "skill_name": "S02_O1_C2_Skill_sub_Gen_005_L09",
+      "routing_id": "8bfce1bd96f51fd6",
+      "sha256": "8bfce1bd96f51fd643259b958593ab9ae479e3103886f415f7676e82e14eae07",
+      "path": "library/sub/8bfce1bd96f51fd6/logic.py"
+    },
+    {
+      "slot": 17,
+      "skill_name": "S07_O3_C1_Skill_sub_Gen_009_L01_v1_6634",
+      "routing_id": "9d34591a8b59a07e",
+      "sha256": "9d34591a8b59a07ea5e6dc95eb18597adfd2fad78eebaa70b2431f57722bcafa",
+      "path": "library/sub/9d34591a8b59a07e/logic.py"
+    },
+    {
+      "slot": 18,
+      "skill_name": "S02_O1_C2_Skill_sub_Gen_005_L08",
+      "routing_id": "af09d39d5e4a705c",
+      "sha256": "af09d39d5e4a705c7d00a16a4e709160b85f4240948442320cfb339111911313",
+      "path": "library/sub/af09d39d5e4a705c/logic.py"
+    },
+    {
+      "slot": 19,
+      "skill_name": "Skill_sub_Dispatch_SPT",
+      "routing_id": "b10055e5aacf59af",
+      "sha256": "b10055e5aacf59af3f57f884d4c79706dd6e81a2258b0a86fdbd6ead3a0cdeab",
+      "path": "library/sub/b10055e5aacf59af/logic.py"
+    },
+    {
+      "slot": 20,
+      "skill_name": "S02_O1_C2_Skill_sub_Gen_005_L06",
+      "routing_id": "b418a18118cca9a1",
+      "sha256": "b418a18118cca9a15b2bd8407749057eb4bf47bdc32510e4e10f8b0ca671d6fc",
+      "path": "library/sub/b418a18118cca9a1/logic.py"
+    },
+    {
+      "slot": 21,
+      "skill_name": "S02_O1_C2_Skill_sub_Gen_005_L07",
+      "routing_id": "b9894ba4abcdd3ed",
+      "sha256": "b9894ba4abcdd3eddbeea8aeb9b67b30d436d9de3a12bfc50e952a87575f9cc8",
+      "path": "library/sub/b9894ba4abcdd3ed/logic.py"
+    },
+    {
+      "slot": 22,
+      "skill_name": "S05_O2_C2_Skill_sub_Gen_007_L02_v1_1681",
+      "routing_id": "c20126d6a5e72e14",
+      "sha256": "c20126d6a5e72e14c2ac276c40e87fd9c9576d81ab04a48f6b0f56c4690c9089",
+      "path": "library/sub/c20126d6a5e72e14/logic.py"
+    },
+    {
+      "slot": 23,
+      "skill_name": "S08_O3_C2_Skill_sub_Gen_010_L08_v1_4179",
+      "routing_id": "ccfe2afa70b66fff",
+      "sha256": "ccfe2afa70b66ffff8e1385128c4e07186ea6e61368c68c1b4d00daa9ae5cce8",
+      "path": "library/sub/ccfe2afa70b66fff/logic.py"
+    },
+    {
+      "slot": 24,
+      "skill_name": "S09_O3_C3_Skill_sub_Gen_002_L07_v1_9843",
+      "routing_id": "d81e3dac5d73927f",
+      "sha256": "d81e3dac5d73927f7322e2c589776b73b33e31479293aa6dcdfcb3d1ac3d0240",
+      "path": "library/sub/d81e3dac5d73927f/logic.py"
+    },
+    {
+      "slot": 25,
+      "skill_name": "S08_O3_C2_Skill_sub_Gen_010_L03",
+      "routing_id": "e72b64cdcade6256",
+      "sha256": "e72b64cdcade6256e35736472576a34835d40f60a6cf51820f96615cd82563d0",
+      "path": "library/sub/e72b64cdcade6256/logic.py"
+    },
+    {
+      "slot": 26,
+      "skill_name": "S07_O3_C1_Skill_sub_Gen_005_L02_v1_6871",
+      "routing_id": "e7751b7b16e15276",
+      "sha256": "e7751b7b16e1527699d0017278e15d949545b7c8811a04fe5be2609a32e1603c",
+      "path": "library/sub/e7751b7b16e15276/logic.py"
+    },
+    {
+      "slot": 27,
+      "skill_name": "S05_O2_C2_Skill_sub_Gen_009_L04_v1_2201",
+      "routing_id": "ec0d2f77016688bf",
+      "sha256": "ec0d2f77016688bfcfbec326c2856f693fd6c9385ee679f3452558b682a707f1",
+      "path": "library/sub/ec0d2f77016688bf/logic.py"
+    },
+    {
+      "slot": 28,
+      "skill_name": "S03_O1_C3_Skill_sub_Gen_005_L07",
+      "routing_id": "f142019b647c1053",
+      "sha256": "f142019b647c10536aecef5394aaeed424712198ef644047f4fc18fadca8b367",
+      "path": "library/sub/f142019b647c1053/logic.py"
+    },
+    {
+      "slot": 29,
+      "skill_name": "sub_material_single",
+      "routing_id": "2615f18522cb688a",
+      "sha256": "54be65eb74ab96bffe424a37fa6ecc2b2b0eb46c5fd014bfdb3a027bf9924f9d",
+      "path": "library/sub/2615f18522cb688a/logic.py"
+    },
+    {
+      "slot": 30,
+      "skill_name": "sub_material_batch",
+      "routing_id": "614ecf0b40f893f3",
+      "sha256": "225afd469123cf66b4da3e8f27c4f9a3478da2a2f296382c3a8e47a8f3da3f78",
+      "path": "library/sub/614ecf0b40f893f3/logic.py"
+    },
+    {
+      "slot": 31,
+      "skill_name": "sub_duration_single",
+      "routing_id": "eabc6cb1d0681b46",
+      "sha256": "ef1560c544772413c61bcf8817758bccaefb0b7b24b77775ea56727732de6151",
+      "path": "library/sub/eabc6cb1d0681b46/logic.py"
+    },
+    {
+      "slot": 32,
+      "skill_name": "sub_duration_pair",
+      "routing_id": "6fa3bac827e1d63a",
+      "sha256": "f24fe635fccb9fa5f12f32a8391b5e4885c197fbc05f0e662c0cec06684adace",
+      "path": "library/sub/6fa3bac827e1d63a/logic.py"
+    },
+    {
+      "slot": 33,
+      "skill_name": "sub_duration_batch",
+      "routing_id": "4cd1234097e40619",
+      "sha256": "91c4fc2fdfddbecf4e010c0304cf5644a7cfe3c808f12dee585337d1f02fea9b",
+      "path": "library/sub/4cd1234097e40619/logic.py"
+    },
+    {
+      "slot": 34,
+      "skill_name": "sub_setup_batch",
+      "routing_id": "354b499960642cfa",
+      "sha256": "25d200b1327a1eece1302bc39764b4ee1025f288d6b932f26eeb089d7bb0ae65",
+      "path": "library/sub/354b499960642cfa/logic.py"
+    },
+    {
+      "slot": 35,
+      "skill_name": "sub_lateness_batch",
+      "routing_id": "236529c1c02fefe2",
+      "sha256": "c32032fb3863a8b5c000ad33fc986f0021b4860a5658d25a2b740958e8af1b05",
+      "path": "library/sub/236529c1c02fefe2/logic.py"
+    },
+    {
+      "slot": 36,
+      "skill_name": "sub_wait_next_event",
+      "routing_id": "89cfe6605aee0bea",
+      "sha256": "3df49a46014eb6116f6a1ef86196462ed7271b56dc61fedda4f871c8e9335a19",
+      "path": "library/sub/89cfe6605aee0bea/logic.py"
+    },
+    {
+      "slot": 37,
+      "skill_name": "sub_reserve_fast_single",
+      "routing_id": "fc71f9e351b77a99",
+      "sha256": "fc71f9e351b77a999dc78e925c3dc965088ed1ec72bd4b4a25d0ad74e2a5e29e",
+      "path": "library/sub/fc71f9e351b77a99/logic.py"
+    },
+    {
+      "slot": 38,
+      "skill_name": "pareto_balanced_sub",
+      "routing_id": "a87de3d2e44906dd",
+      "sha256": "a87de3d2e44906dd3a950db161caaa3d2efecc2a303a6195cf9d8b6dbdb38329",
+      "path": "library/sub/a87de3d2e44906dd/logic.py"
+    },
+    {
+      "slot": 39,
+      "skill_name": "pareto_chain_sub",
+      "routing_id": "42c3d356da30e298",
+      "sha256": "42c3d356da30e298c2a1a6c111869d5f1a000afaa87bcdb9d6c056b42a2b3f18",
+      "path": "library/sub/42c3d356da30e298/logic.py"
+    },
+    {
+      "slot": 40,
+      "skill_name": "pareto_chain_sub_18bb9adc",
+      "routing_id": "18bb9adc1d422b51",
+      "sha256": "18bb9adc1d422b5103886463c5b5794bf488912ea6fc7df9cc11191a225785c5",
+      "path": "library/sub/18bb9adc1d422b51/logic.py"
+    },
+    {
+      "slot": 41,
+      "skill_name": "pareto_delay_sub_0d982588",
+      "routing_id": "0d98258895a01264",
+      "sha256": "0d98258895a01264f3797012a452f40ee7728a4ee3d25e6f1b1d7d29e9f0d080",
+      "path": "library/sub/0d98258895a01264/logic.py"
+    },
+    {
+      "slot": 42,
+      "skill_name": "pareto_storage_sub_c7e2a0f6",
+      "routing_id": "c7e2a0f644eb8d5d",
+      "sha256": "c7e2a0f644eb8d5df4ec9b7ebcb448d2f15a77b9790453ae6578cca5fc8ecf4b",
+      "path": "library/sub/c7e2a0f644eb8d5d/logic.py"
+    },
+    {
+      "slot": 43,
+      "skill_name": "sub_long_work_second_total_single",
+      "routing_id": "f6bc5d1a0bf84c8a",
+      "sha256": "86087b2738884794b63e2da9f759f07fd5f9257ba81126dcadc5fd4d41d4ac9e",
+      "path": "library/sub/f6bc5d1a0bf84c8a/logic.py"
+    },
+    {
+      "slot": 44,
+      "skill_name": "sub_wait_same_family_observed_demand",
+      "routing_id": "eb1fb0d068a1862a",
+      "sha256": "eb1fb0d068a1862adfc78920ed6f27ab4dcf8ee43f71a20f0dfc32b0a1e82bbd",
+      "path": "library/sub/eb1fb0d068a1862a/logic.py"
+    },
+    {
+      "slot": 45,
+      "skill_name": "sub_hold_next_event",
+      "routing_id": "659e2e17dfabed00",
+      "sha256": "659e2e17dfabed00a361bb5d7bfbd1be48eec782048e8620ccd8c9f3ebb8925e",
+      "path": "library/sub/659e2e17dfabed00/logic.py"
+    }
+  ],
+  "final": [
+    {
+      "slot": 1,
+      "skill_name": "S02_O1_C2_Skill_final_Gen_008_L06",
+      "routing_id": "15b32ef5caeddce1",
+      "sha256": "15b32ef5caeddce167a92c5d97326993dd7ecffb5ad28767923e32507c6f424c",
+      "path": "library/final/15b32ef5caeddce1/logic.py"
+    },
+    {
+      "slot": 2,
+      "skill_name": "S02_O1_C2_Skill_final_Gen_008_L08",
+      "routing_id": "21bec1500cc4db16",
+      "sha256": "21bec1500cc4db16804517fee9974bc6fcc29962ede75015fdb1b11bdfc2a74e",
+      "path": "library/final/21bec1500cc4db16/logic.py"
+    },
+    {
+      "slot": 3,
+      "skill_name": "S02_O1_C2_Skill_final_Gen_006_L10",
+      "routing_id": "284a7d6f07e30d59",
+      "sha256": "284a7d6f07e30d59a6f4fe90971ba099d74525ac5096873ef8dbe27e02796d10",
+      "path": "library/final/284a7d6f07e30d59/logic.py"
+    },
+    {
+      "slot": 4,
+      "skill_name": "Skill_final_Dispatch_SPT",
+      "routing_id": "2f40a36bbf53dfb6",
+      "sha256": "2f40a36bbf53dfb60041f59eba6b0f1802b94c4a482c8337cbbc0992ad6f25ea",
+      "path": "library/final/2f40a36bbf53dfb6/logic.py"
+    },
+    {
+      "slot": 5,
+      "skill_name": "S08_O3_C2_Skill_final_Gen_009_L04",
+      "routing_id": "3a107c082380ffb1",
+      "sha256": "3a107c082380ffb1cdea8adcfde16a86983e1765febf68875f083561d5287c2e",
+      "path": "library/final/3a107c082380ffb1/logic.py"
+    },
+    {
+      "slot": 6,
+      "skill_name": "S02_O1_C2_Skill_final_Gen_006_L09",
+      "routing_id": "439d2020af7b3735",
+      "sha256": "439d2020af7b373564e53f7e70afb5436c71947dd08efd8327e4ba29d20eb985",
+      "path": "library/final/439d2020af7b3735/logic.py"
+    },
+    {
+      "slot": 7,
+      "skill_name": "S06_O2_C3_Skill_final_Gen_003_L09_v1_7950",
+      "routing_id": "48726bcf15a3656e",
+      "sha256": "48726bcf15a3656edc99076f63279295ebd58a6e9a84634e9a7959ef160a7b79",
+      "path": "library/final/48726bcf15a3656e/logic.py"
+    },
+    {
+      "slot": 8,
+      "skill_name": "S06_O2_C3_Skill_final_Gen_003_L08_v1_9617",
+      "routing_id": "4ca57ddc085c3711",
+      "sha256": "4ca57ddc085c3711d145654767ac067db1e0c4f5a3a6d34ac074dcc7d4464d4a",
+      "path": "library/final/4ca57ddc085c3711/logic.py"
+    },
+    {
+      "slot": 9,
+      "skill_name": "Skill_final_Dispatch_SPT",
+      "routing_id": "4dd46a9bde0d0cc6",
+      "sha256": "4dd46a9bde0d0cc67267888190074ea291ac6e455bd4184a6baad3111aaf99cd",
+      "path": "library/final/4dd46a9bde0d0cc6/logic.py"
+    },
+    {
+      "slot": 10,
+      "skill_name": "S02_O1_C2_Skill_final_Gen_003_L01",
+      "routing_id": "51ad70f66db0bae6",
+      "sha256": "51ad70f66db0bae61ff6d4d5554bca668a73578a6e5adffe7e4288fccad8e771",
+      "path": "library/final/51ad70f66db0bae6/logic.py"
+    },
+    {
+      "slot": 11,
+      "skill_name": "S02_O1_C2_Skill_final_Gen_003_L06",
+      "routing_id": "5a27b3e45f9e0e7b",
+      "sha256": "5a27b3e45f9e0e7bb8eccd765d48329de8d29bd8e49ff2ae02bbd94a8ba0f3af",
+      "path": "library/final/5a27b3e45f9e0e7b/logic.py"
+    },
+    {
+      "slot": 12,
+      "skill_name": "S05_O2_C2_Skill_final_Gen_008_L04_v1_1776",
+      "routing_id": "5b748bea90cc9386",
+      "sha256": "5b748bea90cc9386d69e315448cb1fdc1bec2da05834bf9f3ffa2cfc0a2a4c2c",
+      "path": "library/final/5b748bea90cc9386/logic.py"
+    },
+    {
+      "slot": 13,
+      "skill_name": "S06_O2_C3_Skill_final_Gen_005_L05_v1_9136",
+      "routing_id": "61287ddd97620974",
+      "sha256": "61287ddd976209748b03b6f7a846161415ae301a1fb4234d8bcc3d83fee2d734",
+      "path": "library/final/61287ddd97620974/logic.py"
+    },
+    {
+      "slot": 14,
+      "skill_name": "S03_O1_C3_Skill_final_Gen_007_L03",
+      "routing_id": "6f8b71674afee0b8",
+      "sha256": "6f8b71674afee0b8248d189029b24750e3c525e56536a7c78c74e27591c21b04",
+      "path": "library/final/6f8b71674afee0b8/logic.py"
+    },
+    {
+      "slot": 15,
+      "skill_name": "S06_O2_C3_Skill_final_Gen_003_L09_v1_5399",
+      "routing_id": "8c9dd98e6b60d495",
+      "sha256": "8c9dd98e6b60d4958bc591637cca02acc685b17b249a34480ce247ae230c4065",
+      "path": "library/final/8c9dd98e6b60d495/logic.py"
+    },
+    {
+      "slot": 16,
+      "skill_name": "S05_O2_C2_Skill_final_Gen_005_L05_v1_6763",
+      "routing_id": "96f839b235ff6989",
+      "sha256": "96f839b235ff6989aee09ac1c1ef15083f178f25ec83c389fd3f7f850da0bfe9",
+      "path": "library/final/96f839b235ff6989/logic.py"
+    },
+    {
+      "slot": 17,
+      "skill_name": "S06_O2_C3_Skill_final_Gen_003_L03_v1_3860",
+      "routing_id": "98106de5429d4f6e",
+      "sha256": "98106de5429d4f6e06069379cb8d9846ff21d7ac18ecba6e4ad1ffc1bfadf402",
+      "path": "library/final/98106de5429d4f6e/logic.py"
+    },
+    {
+      "slot": 18,
+      "skill_name": "S02_O1_C2_Skill_final_Gen_006_L07",
+      "routing_id": "98e81c297c85468b",
+      "sha256": "98e81c297c85468b48564a226411cd8a2aaeb49e757ec6fbd6689a57c1846980",
+      "path": "library/final/98e81c297c85468b/logic.py"
+    },
+    {
+      "slot": 19,
+      "skill_name": "S09_O3_C3_Skill_final_Gen_010_L01",
+      "routing_id": "a975b15230424cb7",
+      "sha256": "a975b15230424cb7a9fbef1a10de61b0781e71d6ef73417844762c9572595f34",
+      "path": "library/final/a975b15230424cb7/logic.py"
+    },
+    {
+      "slot": 20,
+      "skill_name": "S02_O1_C2_Skill_final_Gen_006_L04",
+      "routing_id": "b2f2c92ec8dfcfd7",
+      "sha256": "b2f2c92ec8dfcfd793146ae79c23f3a41dbe24832e4be0d0f5eab19699366cfe",
+      "path": "library/final/b2f2c92ec8dfcfd7/logic.py"
+    },
+    {
+      "slot": 21,
+      "skill_name": "S02_O1_C2_Skill_final_Gen_009_L03",
+      "routing_id": "b5cc7e2db7609b64",
+      "sha256": "b5cc7e2db7609b64c94cff3fb7da58765b6e751c696e44dbffd00a8a35e40b26",
+      "path": "library/final/b5cc7e2db7609b64/logic.py"
+    },
+    {
+      "slot": 22,
+      "skill_name": "S09_O3_C3_Skill_final_Gen_010_L10",
+      "routing_id": "bc20924b421eb72d",
+      "sha256": "bc20924b421eb72d1365f1cd4ad60cbc3d4abc83c988efe069affd8483e3c00f",
+      "path": "library/final/bc20924b421eb72d/logic.py"
+    },
+    {
+      "slot": 23,
+      "skill_name": "S02_O1_C2_Skill_final_Gen_008_L07",
+      "routing_id": "c44a497533d688c7",
+      "sha256": "c44a497533d688c75075559beeb84d7ac711b57c734c99e28e63c0ca6ef282d7",
+      "path": "library/final/c44a497533d688c7/logic.py"
+    },
+    {
+      "slot": 24,
+      "skill_name": "S09_O3_C3_Skill_final_Gen_008_L03_v1_9768",
+      "routing_id": "ce9372b945ca9561",
+      "sha256": "ce9372b945ca9561b98f74164c277b0fae89ad742218b5b6eaaeb70f0f1466da",
+      "path": "library/final/ce9372b945ca9561/logic.py"
+    },
+    {
+      "slot": 25,
+      "skill_name": "S01_O1_C1_Skill_final_Gen_003_L01",
+      "routing_id": "d3d6b7579a3be20b",
+      "sha256": "d3d6b7579a3be20b5ac01d2647bcd56b5361c5772b68f8213194b44280242ae5",
+      "path": "library/final/d3d6b7579a3be20b/logic.py"
+    },
+    {
+      "slot": 26,
+      "skill_name": "S04_O2_C1_Skill_final_Gen_003_L09",
+      "routing_id": "d45d7bad2437950f",
+      "sha256": "d45d7bad2437950fe9bc8b1435ce176aa25affa2ecb4395c3ffdb9b65369e7a3",
+      "path": "library/final/d45d7bad2437950f/logic.py"
+    },
+    {
+      "slot": 27,
+      "skill_name": "S06_O2_C3_Skill_final_Gen_003_L01_v1_4162",
+      "routing_id": "e42902bff9c095f1",
+      "sha256": "e42902bff9c095f153474926d2cdc672babaf79a892ef97bf6c2bae0b7838f11",
+      "path": "library/final/e42902bff9c095f1/logic.py"
+    },
+    {
+      "slot": 28,
+      "skill_name": "S02_O1_C2_Skill_final_Gen_006_L03",
+      "routing_id": "e9362e4fabf9fdaa",
+      "sha256": "e9362e4fabf9fdaa8632449bb80afe29f1ead651ff8d0c6af1325ef9beab82e6",
+      "path": "library/final/e9362e4fabf9fdaa/logic.py"
+    },
+    {
+      "slot": 29,
+      "skill_name": "S06_O2_C3_Skill_final_Gen_003_L08_v1_2375",
+      "routing_id": "fff03f67756cc066",
+      "sha256": "fff03f67756cc0660247276418d87f1d6749e7f84e629cf7fb8e735b3e3b00da",
+      "path": "library/final/fff03f67756cc066/logic.py"
+    },
+    {
+      "slot": 30,
+      "skill_name": "final_setup_batch",
+      "routing_id": "0050955e4681a0a4",
+      "sha256": "0050955e4681a0a4ec269cb3f09d3b62641b81f082a17efe479b5d5f4fa1b708",
+      "path": "library/final/0050955e4681a0a4/logic.py"
+    },
+    {
+      "slot": 31,
+      "skill_name": "final_slack_pair",
+      "routing_id": "e9f6365e23f6c69b",
+      "sha256": "e9f6365e23f6c69b7316154146483f7b991d2c8d11e2d8c56868a03a0f7e33a6",
+      "path": "library/final/e9f6365e23f6c69b/logic.py"
+    },
+    {
+      "slot": 32,
+      "skill_name": "final_brief_wait_pair",
+      "routing_id": "d10d8d45d18ea692",
+      "sha256": "d10d8d45d18ea69225dc001992ff6c72c41ace4b3db57bd66290f5917c66458b",
+      "path": "library/final/d10d8d45d18ea692/logic.py"
+    },
+    {
+      "slot": 33,
+      "skill_name": "pareto_balanced_final",
+      "routing_id": "df11fd2b2c65c16c",
+      "sha256": "df11fd2b2c65c16ceb1ff6ce8d8edc2e1e298484e52bd347d293cb335e29f266",
+      "path": "library/final/df11fd2b2c65c16c/logic.py"
+    },
+    {
+      "slot": 34,
+      "skill_name": "pareto_storage_final",
+      "routing_id": "fb97a97f4b767c3c",
+      "sha256": "fb97a97f4b767c3c5181cb7f7af1896b1372e925282caed41a7285c8cd86cc66",
+      "path": "library/final/fb97a97f4b767c3c/logic.py"
+    },
+    {
+      "slot": 35,
+      "skill_name": "pareto_balanced_final_36ba7de8",
+      "routing_id": "36ba7de8af306b96",
+      "sha256": "36ba7de8af306b96a4f5b16d8816f825472aa05bf2e50d98a68fe696aa9bb377",
+      "path": "library/final/36ba7de8af306b96/logic.py"
+    },
+    {
+      "slot": 36,
+      "skill_name": "pareto_chain_final_0a84689c",
+      "routing_id": "0a84689c5ac12e90",
+      "sha256": "0a84689c5ac12e901c7421f118c5e36839d9b89b2154babbb166bb7474f8ac21",
+      "path": "library/final/0a84689c5ac12e90/logic.py"
+    },
+    {
+      "slot": 37,
+      "skill_name": "pareto_delay_final_add6ea28",
+      "routing_id": "add6ea280034dfe4",
+      "sha256": "add6ea280034dfe41dc95a9fce648a8ced93115fb3f733ece6c0f86d7ff78f55",
+      "path": "library/final/add6ea280034dfe4/logic.py"
+    },
+    {
+      "slot": 38,
+      "skill_name": "pareto_storage_final_bcc03c7a",
+      "routing_id": "bcc03c7afbb3a3d7",
+      "sha256": "bcc03c7afbb3a3d78b30b595f8cf34f80632eb1c89e136c1bb1da624eb12add6",
+      "path": "library/final/bcc03c7afbb3a3d7/logic.py"
+    },
+    {
+      "slot": 39,
+      "skill_name": "final_long_work_fast_processing_single",
+      "routing_id": "807a6f8f266ae3fc",
+      "sha256": "29cd3d10d4666fb02887136b518d94cb14a3f90157df5ba3848aed04a09c6bc9",
+      "path": "library/final/807a6f8f266ae3fc/logic.py"
+    },
+    {
+      "slot": 40,
+      "skill_name": "final_hold_next_event",
+      "routing_id": "5fa5ec4c49452ec0",
+      "sha256": "5fa5ec4c49452ec0acf78a183fc9597f983c32868d9f72a638fd8043b6434ed2",
+      "path": "library/final/5fa5ec4c49452ec0/logic.py"
+    }
+  ],
+  "delivery": [
+    {
+      "slot": 1,
+      "skill_name": "Skill_Delivery_Fastest",
+      "routing_id": "1762a75de57f5482",
+      "sha256": "1762a75de57f5482d34a2a79103d5975fd880489532ab2eabcd2197da8b40565",
+      "path": "library/delivery/1762a75de57f5482/logic.py"
+    },
+    {
+      "slot": 2,
+      "skill_name": "S06_O2_C3_Skill_delivery_Gen_004_L01_v1_2098",
+      "routing_id": "59f8c09fabda9f94",
+      "sha256": "59f8c09fabda9f94a61f7a5aef23a1d4517ce98507d5235c26137b3b04c928ea",
+      "path": "library/delivery/59f8c09fabda9f94/logic.py"
+    },
+    {
+      "slot": 3,
+      "skill_name": "S06_O2_C3_Skill_delivery_Gen_004_L01_v1_4697",
+      "routing_id": "5c264108cd2ace7e",
+      "sha256": "5c264108cd2ace7ef77c62b723aaeb3b0d3777a4a3f0d4b9c409f6ff45e9af59",
+      "path": "library/delivery/5c264108cd2ace7e/logic.py"
+    },
+    {
+      "slot": 4,
+      "skill_name": "S06_O2_C3_Skill_delivery_Gen_004_L10_v1_2530",
+      "routing_id": "d962b894bc475577",
+      "sha256": "d962b894bc475577031f23d1679c56297fbb228af1c20d1cf27640c99091f625",
+      "path": "library/delivery/d962b894bc475577/logic.py"
+    },
+    {
+      "slot": 5,
+      "skill_name": "S06_O2_C3_Skill_delivery_Gen_004_L07_v1_3948",
+      "routing_id": "df8665c1869d5207",
+      "sha256": "df8665c1869d52072af33894dcfb2f3ff84a70d2162a0e494f3cf4025bb00c6f",
+      "path": "library/delivery/df8665c1869d5207/logic.py"
+    },
+    {
+      "slot": 6,
+      "skill_name": "S05_O2_C2_Skill_delivery_Gen_004_L07_v1_5002",
+      "routing_id": "ea9bccf049c2af14",
+      "sha256": "ea9bccf049c2af1452c797e9d905fe814760e8158ae1d5297753bb0b22cc2434",
+      "path": "library/delivery/ea9bccf049c2af14/logic.py"
+    }
+  ]
+}

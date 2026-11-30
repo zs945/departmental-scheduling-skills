@@ -1,0 +1,10 @@
+{
+    "skill_id": "S06_O2_C3_Skill_final_Gen_005_L05",
+    "name": "联合齐套感知的差分匹配算子",
+    "baseline_problem": "父代码第082-095行的fast-retention模式仅按slack排序并将任务分配给最慢机器，未利用order_windows中的other_product_unready_units信息，导致未齐套任务过早完成而仓储成本偏高（父团队warehouse=181.97）。",
+    "modification_site": "修改第082-095行（fast-retention分支）和第096-109行（emergency分支）的任务排序键：fast-retention改为按(other_product_unready_units降序, slack降序)；emergency改为按(slack升序, other_product_unready_units升序)。",
+    "hypothesis": "通过让未齐套更多的任务使用更慢的机器，推迟其完成时间，减少成品在缓冲区等待其他产品齐套的仓储时间，预期降低warehouse成本；同时紧急/近齐套任务保持快速，不增加delay。此修改直接利用匿名齐套信息，不引入未来假设，避免盲目等待。",
+    "avoid_repeat": "1) 不重复Gen2全局枚举导致仓储激增：本修改仅调整贪心排序顺序，不引入组合爆炸；2) 不重复Gen3行为等价：other_product_unready_units字段在真实决策中有效且会改变排序；3) 不重复L06/L08等setup_down_warehouse_up_net_worse：本修改不主动优化换模，而是通过放慢未齐套任务降低仓储，换模变化为副作用，且有紧急分支防止delay；4) 与父代码实现差异化分配，必然产生非等价动作。",
+    "description": "在父代码框架下，引入min_other_unready(job)统计任务对应订单中最小的其他产品未齐套数量。当safe模式（keep_fast=True）时，任务优先按未齐套数降序、slack降序排列，依次获得最慢可用机器；当紧急模式时，任务按slack升序、未齐套数升序排列，依次获得最快机器。保留原有短暂等待机制。",
+    "applicable_scenarios": "适用于总装阶段F机器数多于当前齐套任务数，且order_windows提供other_product_unready_units的场景；也适用于常规多机器多任务调度。"
+}

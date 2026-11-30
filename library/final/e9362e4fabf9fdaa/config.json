@@ -1,0 +1,10 @@
+{
+    "skill_id": "S02_O1_C2_Skill_final_Gen_006_L03",
+    "name": "订单齐套驱动的总装调度 (Final Assembly Kitting-Driven Dispatch)",
+    "baseline_problem": "父代码（第32-39行）以total_time为主键进行SPT排序，仅在平局时用order_windows次要排序，导致延迟风险高的任务（slack小、紧急）可能因加工时间长而被推迟，忽略订单齐套状态（other_product_units）对延迟的影响。",
+    "modification_site": "重写整个run函数：排序阶段改为基于订单窗口的齐套紧急度分类（优先处理product_units<=1且other_product_units==0的任务，其次为ou==0但pu>1，最后ou>0），同类内按slack升序；机器选择阶段改为对每个任务评估在可用机器上的预估延迟成本，选择最小化延迟成本的机器。",
+    "hypothesis": "通过显式优先调度能立即满足订单（齐套紧急）的任务，并选择降低延迟风险的机器，预期延迟成本大幅下降，总成本降低。",
+    "avoid_repeat": "区别于所有等价失败（L02/L03/L04/L08/L09）：本方案排序主键完全改变为基于齐套状态和slack，不再以total_time为主，因此行为必然不同。区别于L07成本退化：L07可能仅调整机器选择而保留原排序，可能因忽略齐套状态而导致次优；本方案同时调整任务排序和机器选择，且融入other_product_units的齐套影响。区别于L06/L10成功分支：本分支专门探索other_product_units驱动，通过分类方式实现对齐套的精细处理。",
+    "description": "状态：基于ready_jobs中的order_windows。条件：每个任务有多个订单窗口，包含product_units, other_product_units, slack, delay_rate。规则：1) 将任务按齐套紧急度分类排序：能够完成订单的最优先，其次为仅需该产品但数量不足，最后为还需要其他产品；同类内按slack升序。2) 按排序顺序为每个任务分配一台可用机器，选择最小化对该任务最紧急窗口延迟成本的机器（延迟成本 = max(0, total_time - slack) * delay_rate）。",
+    "applicable_scenarios": "多订单、齐套驱动的总装调度，延迟成本占比较高时。"
+}

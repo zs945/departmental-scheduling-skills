@@ -1,0 +1,10 @@
+{
+  "skill_id": "procurement_instance_kit_tradeoff",
+  "name": "procurement_instance_kit_tradeoff",
+  "role": "procurement",
+  "description": "Choose a complete supplier plan per product instance. Trade purchase price against subassembly kit readiness and direct-material waiting; scale time value by the instance order's relative due-date urgency and delay rate.",
+  "required_state": ["product_library", "type_list", "order_list", "order_progress", "current_time"],
+  "uses_future_schedule": false,
+  "case_specific_identifiers": false,
+  "parameters": {"time_value_fraction": 0.125}
+}

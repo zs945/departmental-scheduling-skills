@@ -1,0 +1,10 @@
+{
+    "skill_id": "S07_O3_C1_Skill_sub_Gen_005_L02",
+    "name": "非负 slack 紧急度优先调度算子",
+    "baseline_problem": "父代码第58-68行在无负 slack 任务时，仍按最短总加工时间(total_time)优先排序，导致 slack 较充裕（但不紧急）的任务可能被过早调度加工，产生不必要的在制品库存（对应仓储成本中的 keep 成本），而 slack 相对较小的任务反而被延后。这种‘效率优先’的策略在面对多产品混合部装时，会堆积非急需的半成品，增加仓储费用。",
+    "modification_site": "第58-68行的 else 分支。将原有的排序键从以 total_time 为第一优先级改为以 slack 升序为第一优先级，次选 delay_rate 降序、total_time 升序、downstream_shortage 降序，与负 slack 分支的紧急度排序规则保持一致。原始负 slack 分支（第47-57行）保持不变。",
+    "hypothesis": "通过将非紧急分支也改为 slack 优先，更精细地区分任务紧急度，避免过早完成 slack 较大的任务，从而降低在制品库存水平，减少仓储成本（warehouse cost），且 slack 均为非负时不会增加延期风险，预计总成本进一步下降，尤其仓储分项改善。",
+    "avoid_repeat": "本修改仅调整非负 slack 分支的排序键，未使用成本/时间归一化距离（不同于L01采购失败），未在总装阶段修改（不同于L03总装等价），未盲目追求效率或最快方案（不同于L01退化），且排序键变化足以产生不同行为，不会与父代码等价（不同于L03/L07等价失败）。修改逻辑基于 slack 优先的实证有效性（父代码负分支已成功），是 safe improvement。",
+    "description": "对每台可分配 D 机器，检查其可执行任务；若无负 slack 任务，则按 slack 升序优先（即优先选择 slack 最小的任务，即使它加工时间可能较长），其次考虑 delay_rate 降序、total_time 升序、downstream_shortage 降序；若有负 slack 任务，则沿用父代码负分支规则。若 slack 缺失视为无穷大。仅输出无重复机器、任务的调度动作。",
+    "applicable_scenarios": "适用于多产品变批量部装场景，尤其当任务 slack 分布广泛，部分任务 slack 较大而另一部分 slack 较小但无负 slack 时，传统最短加工时间优先策略会导致库存积压。此算子可在不牺牲紧急任务的前提下，降低在制品库存。"
+}

@@ -1,0 +1,10 @@
+{
+    "skill_id": "S05_O2_C2_Skill_sub_Gen_009_L04",
+    "name": "关键比值与换模感知战略等待算子",
+    "baseline_problem": "父代码（S05_O2_C2_Skill_sub_Gen_002_L08_v1_3550）在第72-80行按每台机器的 total_time 升序选择作业，未使用 slack 或加工时间比值，导致紧急订单可能因总耗时略长而被推迟。第28-55行的等待逻辑仅在所有机器的最小 feasible 总时间均大于 time_gap 且最小 slack > time_gap 时才返回 []，条件苛刻，无视换模时间巨大时等待下一事件可避免锁定瓶颈机器的机会。",
+    "modification_site": "1) 在第28-55行的等待判断中，保留原有 all_machines_long_jobs 条件，新增分支：当 safe_slack 为真且 time_gap < 2.0 且存在任一作业在任一可选机器上 setup_time > processing_time 时，直接返回 []。2) 删除第57-85行基于机器遍历的 SPT 派发循环，替换为基于作业的关键比值排序与最佳机器分配：第87-104行计算每个作业的 ratio = slack / min_processing_time，按 ratio 升序、downstream_shortage 降序、delay_rate 降序排序，然后依次为每个作业选择 completion_time 最小的未占用机器，若 completion_time 相同则选 processing_time 更短者。",
+    "hypothesis": "关键比值优先处理 slack 小且加工时间长的相对延迟高风险订单，可压缩总装前序等待，降低延迟罚金与 makespan；新增的换模感知等待能在下一事件临近且换模代价高时主动保留 D 机器，避免瓶颈锁定，预期进一步降低延迟分项，总成本下降。",
+    "avoid_repeat": "与 L04 成本退化（global_slack = slack - total_time 的减法方案）不同，本方案使用除法比率且分母取最小 processing_time，未忽略 downstream_shortage 等字段；与 L03/L06 等 final 领域失败无关；与 L05/L07/L10 代码失败无关，显式使用了必需字段；与 L01 行为等价无关，因为主排序键与派发流程均彻底改变；与 L08/L09 成本退化无关，因为等待条件非固定等待且基于 slack 安全性与换模检测，动态自适应。",
+    "description": "状态变量：assignable_machines、ready_jobs、can_strategically_wait、next_event。准备 ready_jobs 并补全 machine_metrics（若缺失）。策略等待阶段：计算 all_machines_long_jobs（每台机器可行任务的最小 total_time 是否大于 time_gap）和 safe_slack（所有作业的最小 slack > time_gap）；若 safe_slack 且 all_machines_long_jobs，返回 []；否则若 safe_slack 且 time_gap < 2.0 且存在作业在某机器上 setup_time > processing_time，亦返回 []。若未等待，进入派发阶段：为每个作业计算 ratio = slack / min_processing_time（若无机器则 ratio = inf）；按 ratio 升序、downstream_shortage 降序、delay_rate 降序、job_id 升序排序。顺序遍历排序后作业，为每个未分配作业选择未占用且可用的机器中 total_time 最小者，若 total_time 相同选 processing_time 更短者，生成动作。",
+    "applicable_scenarios": "适用于面向订单装配、多组件齐套性要求高的部装环节，尤其换模时间大、机器切换成本不可忽略，且存在频繁决策事件时。"
+}

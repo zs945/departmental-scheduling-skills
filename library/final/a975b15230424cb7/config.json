@@ -1,0 +1,10 @@
+{
+    "skill_id": "S09_O3_C3_Skill_final_Gen_010_L01",
+    "name": "总装动态紧迫度阈值前瞻等待与加权SPT算子",
+    "baseline_problem": "父代码（第86-106行）对非紧急机器强制至少派出一台最慢机器，虽保留快速机器但过早使用慢机器导致成品库存提前；第43-50行 urgency 公式中 other_product_units 仅线性惩罚，未能充分反映多产品齐套窗口的等待收益，未根据任务紧迫度动态决定是否全部等待。",
+    "modification_site": "修改 calc_urgency 函数，将 other_product_units 的惩罚改为平方（opu^2）以加大等待倾向（第45行）；重写第86-106行非紧急机器调度逻辑，引入基于动态紧迫度阈值的等待决策：计算所有非紧急机器候选的最大紧迫度，取20%作为阈值，低于阈值的机器等待，高于阈值的派工，不再强制派工最慢机器。",
+    "hypothesis": "加大 other_product_units 惩罚使多部件订单任务紧迫度更低，结合动态阈值，当整体不紧迫时允许更多机器等待，可显著减少过早生产和成品仓储时间，从而降低 warehouse 成本；紧急任务仍被优先派工，延迟成本不会明显增加，预计总成本较父团队（4219.66）降低≥5%。",
+    "avoid_repeat": "与Gen9 L01死锁不同：保留 slack < total_time+gap+5 和 other_product_units≤2 的紧急条件，确保紧迫任务不被忽略；动态阈值随全局紧迫度变化，不会永久等待；与等价失败（L04/L05/L09）不同：修改了 urgency 公式和决策分支，必然产生不同行为；与成本退化（L06/L07/L10）不同：通过动态阈值和平方惩罚自适应场景，避免盲目等待或固定阈值导致过度延迟。",
+    "description": "读取 assignable_machines, ready_jobs, current_time, can_strategically_wait, next_event。为每个 machine-job 计算加权紧迫指数（综合考虑 slack, delay_rate, total_time, other_product_units，其中 other_product_units 平方惩罚）。区分紧急机器（满足 slack < total_time+gap+5 或 other_product_units≤2）并立即派工；对非紧急机器计算全局最大紧迫度并设定动态阈值（max_urg*0.2，至少1e-6），若可等待且 min_total>gap 且该机器最大紧迫度低于阈值则等待，否则派工。对派工机器上的所有候选按紧迫度降序贪心分配，保证机器和任务不重复。若所有机器均等待且存在下一事件，返回空动作等待。",
+    "applicable_scenarios": "总装阶段存在多台F机器，订单窗口提供 slack、delay_rate、other_product_units 和 total_time；需平衡仓储与延迟成本的场景。"
+}

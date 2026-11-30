@@ -1,0 +1,10 @@
+{
+    "skill_id": "S06_O2_C3_Skill_delivery_Gen_004_L01",
+    "name": "稳健配送成本优化专家 (Robust Delivery Cost Optimizer)",
+    "baseline_problem": "父代码（行7）初始化best_mode_id=0，未校验delivery_options中是否存在该ID；行13-14通过简单max计算lateness，未考虑数值精度导致的总成本浮点比较误差；行15-17未定义总成本相等时的择优策略，可能随机选择运输时间较长的方案，增加潜在延期风险；整体缺乏输入有效性验证，在异常输入下可能崩溃或返回无效结果。",
+    "modification_site": "行1-6增加输入校验与错误处理；行7修改初始化为None并添加空列表保护；行13-17重写为带容差的总成本比较，平局时选择运输时间最小的选项；行19保证始终返回有效的mode_id。",
+    "hypothesis": "通过增强数值稳定性和平局决策，确保在任何输入下都能选出既最小化期望总成本又隐含降低延期风险的选项，从而防止因浮点误差导致的次优选择，预期可轻微降低延期罚金或保持当前最优成本不变。",
+    "avoid_repeat": "与历史失败中的仓储成本上升和延期成本上升无关，本次修改仅针对配送模块内部的选择逻辑，不涉及任何等待、换模或仓库交互，不会改变其他部门的动作序列，因此不会重蹈warehouse_up_net_worse或setup_down_warehouse_up_net_worse。",
+    "description": "接收order_state和delivery_options，验证输入有效性；对每个选项计算lateness和期望总成本（freight_cost + lateness * delay_rate）；在1e-9容差内比较总成本，相等时优先选择transport_time较小的选项；如果所有选项总成本无穷大或输入无效，则返还可用的默认mode_id。",
+    "applicable_scenarios": "适用于任何物流选择场景，特别是选项间成本接近或存在数值噪声的仿真环境。"
+}

@@ -1,0 +1,26 @@
+{
+    "skill_id": "S02_O1_C2_Skill_procurement_Gen_001_L03",
+    "name": "双遗憾平衡采购初始化",
+    "baseline_problem": "父代码第24-25行：总是选择单位成本最低的供应商，忽视采购时间差异，可能导致过早到货增加仓储费，总成本高（父团队总成本531.69，仓储费11.39，延迟308.3）。",
+    "modification_site": "修改第23-26行的供应商选择逻辑：不再仅取最低成本供应商，改为计算每个供应商选项相对于最低成本和最短时间的双向遗憾值，选择综合遗憾最小的供应商。",
+    "hypothesis": "通过最小化成本和时间双向遗憾，可以平衡采购成本和到货时间，减少过早到货造成的仓储费，同时避免严重增加延迟，预计总成本降低。",
+    "avoid_repeat": "没有采用纯粹最快或纯粹最便宜策略；没有穷举仿真；没有逼近最快端点；仅基于采购工序自身属性计算遗憾值，可复用。",
+    "description": "遍历type_list和product_library，对每个产品的每个采购工序，提取所有供应商的‘单位成本’和‘采购时间’选项。计算最小成本和最短时间。对每个选项计算遗憾：成本遗憾=(成本-最小成本)/最小成本，时间遗憾=(时间-最短时间)/最短时间，取两者最大值作为该选项的综合遗憾。选择综合遗憾最小的供应商索引。如有并列，选成本较低者。返回嵌套的采购计划。",
+    "applicable_scenarios": "System_Initialization, Cost_Overrun_Alert",
+    "metadata": {
+        "category": "Initialization Operator",
+        "complexity": "O(N * M)",
+        "applicable_events": [
+            "System_Initialization",
+            "Cost_Overrun_Alert"
+        ]
+    },
+    "params": {},
+    "io_schema": {
+        "inputs": {
+            "type_list": "List[int]: 一维产品类型映射列表",
+            "product_library": "List[List[Dict]]: 产品工艺库"
+        },
+        "output": "List[List[List[int]]]: 嵌套的采购供应商选择列表"
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "skill_id": "S06_O2_C3_Skill_final_Gen_003_L03",
+    "name": "互补就绪优先总装调度算子",
+    "baseline_problem": "父代码第0098行在紧急优先（else分支）仅按slack排序分配最快机器，未利用order_windows中的same_product_ready_units与other_product_ready_units识别互补任务并同步启动，可能导致互补产品完工时间错位，增加仓储成本。",
+    "modification_site": "在第0098行else分支的排序键中加入互补奖励：计算has_complement(job)（若任一窗口same_product_ready_units>0且other_product_ready_units>0则返回True），并将排序键改为(min_slack(job) - 0.5 * int(has_complement(job)), str(job_id))。",
+    "hypothesis": "通过轻微提升互补就绪任务的优先级，促使互补总装任务更可能在同一决策窗口内被同时调度，从而缩短不同产品在仓库中互相等待的时间，预计降低仓储成本，且因调整幅度极小不会增加延迟。",
+    "avoid_repeat": "与上代失败（成本退化+128.94，仓储大幅上升）的本质区别：上代引入了复杂的联合评分和全体等待，导致过度留空和零件积压；本修改仅微调排序键，不新增任何等待逻辑，不改变机器分配规则（仍选最快机器），避免了大范围行为变化，不会引发仓储反噬。",
+    "description": "状态变量：assignable_machines, ready_jobs, can_strategically_wait, next_event。辅助函数：min_slack(job)返回最小slack，has_complement(job)检查任一order_window是否同时有same_product_ready_units>0和other_product_ready_units>0。主分支：(A) 当机器数>任务数且下一事件为sub/Part_Arrival且所有任务slack > time_gap + worst_tt + 1.0时，若time_gap<2.0返回[]短暂等待，否则进入fast-retention模式（最不紧急任务→最慢机器）；(B) 否则进入紧急优先模式，按(min_slack - 0.5*互补标志)升序排列任务，并依次分配给当前可用最快机器。",
+    "applicable_scenarios": "适用于总装阶段紧急调度场景（机器数不足或部分任务slack紧张），且ready_jobs中部分任务的订单窗口显示其互补产品（other product）也已齐套，需要同步启动以压缩订单完成时间。",
+    "addressed_verified_failure": "上一代修改导致仓储成本上升128.94，源于复杂的联合评分和盲目等待；本修改规避了导致等待和复杂分配的条件。",
+    "causal_correction": "通过仅调整排序键而非增加等待，限制对调度顺序的改动幅度，并利用互补就绪信息直接加速匹配，避免了因延迟开工导致的仓储积压。",
+    "tradeoff_guard": "互补奖励值为0.5，仅当slack接近时才改变顺序，避免将slack过大的任务大幅提前；且只在紧急模式（keep_fast=False）下生效，当机器数冗余且安全时保持原有的fast-retention逻辑，确保不会在保留快速机器时错误优先。"
+}

@@ -1,0 +1,8 @@
+{
+  "skill_id": "final_setup_batch",
+  "name": "final_setup_batch",
+  "description": "Shared final alternative: objective=setup; parameter=0. Uses only the department contract and engine operation catalog. No source-scene lookup, buffer reservation or router priority.",
+  "locally_authored": true,
+  "source_scene_restriction": false,
+  "engine_unchanged": true
+}

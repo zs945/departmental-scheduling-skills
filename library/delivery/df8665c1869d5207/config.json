@@ -1,0 +1,10 @@
+{
+    "skill_id": "S06_O2_C3_Skill_delivery_Gen_004_L07",
+    "name": "高延期费率加急收益配送选择",
+    "baseline_problem": "父代码（行0001-0019）采用线性的总成本=运费+延误时长*费率，但在高延期费率条件下，对延误时长的线性估计可能低估了实际风险，缺乏对 slack 紧张时的安全边际。",
+    "modification_site": "在计算 lateness 时引入一个基于 delay_rate 的安全系数，将 slack 调整为 slack * (1 - k * delay_rate)（k 为小正数），使得在高延期费率下更保守地估计 slack，从而更倾向于选择加急运输。",
+    "hypothesis": "通过引入安全系数，可以在 slack 紧张时更早选择快速运输，降低实际延误概率，从而减少延期罚金；在 slack 充裕时不影响选择，整体可降低总成本。",
+    "avoid_repeat": "与 L01-L06 行为等价不同，本次修改通过安全系数改变了 lateness 计算，在实际 slack 不高不低的边界情况下可能产生与父代码不同的选择；同时不会重复导致仓储成本上升（配送决策不影响仓储）。",
+    "description": "读取 order_state 和 delivery_options，计算每个方式的调整后总成本：调整后延误 = max(0, transport_time - slack * safety_factor)，其中 safety_factor = max(0.5, 1 - delay_rate * 0.001)。取总成本最低的 mode_id。",
+    "applicable_scenarios": "高延期费率且 slack 适中的场景"
+}

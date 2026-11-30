@@ -1,0 +1,8 @@
+{
+  "skill_id": "procurement_kit_value_eight",
+  "name": "procurement_kit_value_eight",
+  "description": "Shared procurement candidate: ('kit', 8.0). Locally observed supplier, demand, machine-job and operation-graph tradeoffs. No mandatory router priority, scene ID, setup bypass or buffer reservation.",
+  "locally_authored": true,
+  "source_scene_restriction": false,
+  "engine_unchanged": true
+}

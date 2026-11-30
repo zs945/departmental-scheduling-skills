@@ -1,0 +1,18 @@
+{
+    "skill_id": "INIT_PROC_CHEAPEST",
+    "name": "成本极客采购初始化专家",
+    "description": "纯粹的成本导向型采购初始化算子。针对订单产品类型映射表，在满足物理约束的前提下，无脑选择单位成本最低的供应商，完全不考虑交期。适用于资金链紧张或交期极其宽裕的物理场景。",
+    "metadata": {
+        "category": "Initialization Operator",
+        "complexity": "O(N * M)",
+        "applicable_events": ["System_Initialization", "Cost_Overrun_Alert"]
+    },
+    "params": {},
+    "io_schema": {
+        "inputs": {
+            "type_list": "List[int]: 一维产品类型映射列表",
+            "product_library": "List[List[Dict]]: 产品工艺库"
+        },
+        "output": "List[List[List[int]]]: 嵌套的采购供应商选择列表"
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "skill_id": "sub_duration_pair",
+  "name": "sub_duration_pair",
+  "description": "Exploratory sub machine-job matching: objective=duration, assignment cardinality=2. Uses actual local durations, setup, deadlines and the engine operation graph. This is a selectable alternative, never a router priority.",
+  "objective": "duration",
+  "cardinality": 2,
+  "locally_authored": true,
+  "scenario_id_used": false
+}

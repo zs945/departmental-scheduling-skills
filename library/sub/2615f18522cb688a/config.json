@@ -1,0 +1,9 @@
+{
+  "skill_id": "sub_material_single",
+  "name": "sub_material_single",
+  "description": "Exploratory sub machine-job matching: objective=material, assignment cardinality=1. Uses actual local durations, setup, deadlines and the engine operation graph. This is a selectable alternative, never a router priority.",
+  "objective": "material",
+  "cardinality": 1,
+  "locally_authored": true,
+  "scenario_id_used": false
+}

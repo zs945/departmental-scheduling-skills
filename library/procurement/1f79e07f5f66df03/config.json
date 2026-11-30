@@ -1,0 +1,5 @@
+{
+  "skill_id": "procurement_instance_supply_tree",
+  "name": "procurement_instance_supply_tree",
+  "description": "Teacher-derived supplier rule using current prices, lead times, option statistics, demand quantity, instance fraction and material depth. Individual instances may use different suppliers."
+}

@@ -1,0 +1,10 @@
+{
+    "skill_id": "S08_O3_C2_Skill_sub_Gen_008_L05",
+    "name": "稀缺窗口留空调度算子",
+    "baseline_problem": "父代码（S08_O3_C2_Skill_sub_Gen_010_L03）第0024-0050行的 for machine 循环对每个 assignable machine 无条件派工，整个函数未读取 can_strategically_wait 与 next_event。当唯一空闲机器在下一事件极近（time_gap<1.0）且当前没有紧急任务、没有 setup_time==0 的连续加工机会时，父代码仍会立即派一个需要较长换模的任务，导致机器被占用到下一事件之后，失去在下一事件重新评估产能的机会；同时可能产生不必要的换模，增加总占用与仓储/延期风险。",
+    "modification_site": "在父代码第0027行 candidates 筛选之后、第0030行排序之前，新增稀缺机器留空分支：当 len(assignable_machines)==1 且 can_wait 为真且 time_gap<1.0 时，检查该机器候选中的所有任务，若均不紧急（shortage==0 且 slack >= time_gap+total_time+1.0）且无 setup_time==0 任务，则 continue 跳过该机器；否则保留原逻辑。其余评分和排序（父代码第0031-0045行）完全保留。",
+    "hypothesis": "在唯一空闲机器且下一事件极近时，如果当前没有需要立即处理的高短缺/紧交期任务，也没有可避免换模的连续加工任务，那么留空该机器到下一事件可保留完整产能重新评估，避免为低价值任务支付高换模并占用机器跨过下一事件。预期会减少非必要的 setup_time 和部分 buffer 占用，同时不影响紧急任务，delay 不上升，总成本下降至低于 6156.616666666667。",
+    "avoid_repeat": "不重复第2代物理死锁：本代码仅在 can_wait 为真且 time_gap<1.0 时留空，且留空仅在唯一空闲机器时发生，该机器留空后仍存在其他运行中机器产生下一事件，不会导致事件队列耗尽；不重复第3代成本退化：没有引入任何宽泛的 urgent 优先排序，紧急任务（shortage>0 或 slack < time_gap+total+1）绝不会留空；不重复第5代成本退化：不强制零换模优先，而是将零换模作为阻止留空的条件，避免打断连续加工；不重复第6代成本退化：留空条件被严格限定在 time_gap<1.0 和唯一空闲机器，不会出现连续多次全等待；不重复第4代行为等价：在 time=20.455 和 time=22.522 的真实状态会产生与父代码不同的动作（返回 [] vs 派工）。",
+    "description": "状态变量：assignable_machines、ready_jobs、can_strategically_wait、next_event.time_gap。动作规则：先计算全局压力 beta（沿用父代码）。对每一台机器，先筛出 candidates；若该机器是唯一空闲机（len(assignable_machines)==1），且下一事件间隔小于1.0，且所有候选都不紧急（shortage==0 且 slack >= time_gap+total_time+1.0），且没有 setup_time==0 的连续加工机会，则跳过该机器（留空）；否则按得分函数 total_time - beta*max(0,shortage)*delay_rate - 0.1/(n_machines+1) 排序，取最优任务派工。每步只派一个动作，保证机器和任务不重复。",
+    "applicable_scenarios": "适用于当前只有一台 D 机器空闲、下一事件极近（<1.0）、且无紧急短缺/紧交期任务、也无零换模连续加工机会的部装决策状态。"
+}

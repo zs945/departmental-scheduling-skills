@@ -1,0 +1,10 @@
+{
+    "skill_id": "S02_O1_C2_Skill_final_Gen_003_L01",
+    "name": "总装 slack-total_time 联合派工专家",
+    "baseline_problem": "父代码第24-44行：按机器顺序循环，每个机器独立从候选任务中选择 total_time 最短的任务，未考虑任务紧急程度（order_windows 中的 slack 和 delay_rate），可能导致 slack 小的紧急任务被配到慢机器，而 slack 大的任务占用快机器，造成延迟成本上升。",
+    "modification_site": "修改第24-44行循环逻辑：不再按机器遍历，改为先根据 order_windows 提取每个任务的最紧迫窗口（min slack，max delay_rate 等），按紧急度排序 ready_jobs（slack 升序、delay_rate 降序、other_product_units 降序、product_units 降序），然后遍历排序后的任务，为每个任务从当前未使用的 assignable_machines 中选择 total_time 最小的机器分配。",
+    "hypothesis": "优先处理 slack 小、delay_rate 高的紧急任务并分配最快的机器，可以减少关键订单的延迟，从而降低延迟成本分项，带动总成本下降。",
+    "avoid_repeat": "与历史失败的本质区别：没有采用纯机器循环贪心（避免了忽略 slack）；没有依赖非允许状态（仅使用 order_windows 和 machine_metrics）；没有将 job_id 绑定到特定订单；没有简单照搬部装的 deadline_state 逻辑而是适配总装的 order_windows 结构。",
+    "description": "从 ready_jobs 的 order_windows 中计算每个任务的最紧迫窗口（slack, delay_rate, other_product_units, product_units），任务按该紧急度排序；然后遍历排序列表，对每个任务从当前未使用且该任务可加工的机器中选取 total_time 最小的机器进行分配。",
+    "applicable_scenarios": "总装阶段，有多台 F 机器和多个齐套任务，每个任务包含 order_windows 信息。"
+}

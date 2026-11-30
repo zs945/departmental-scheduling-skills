@@ -1,0 +1,9 @@
+{
+  "skill_id": "sub_setup_batch",
+  "name": "sub_setup_batch",
+  "description": "Exploratory sub machine-job matching: objective=setup, assignment cardinality=maximum feasible. Uses actual local durations, setup, deadlines and the engine operation graph. This is a selectable alternative, never a router priority.",
+  "objective": "setup",
+  "cardinality": 0,
+  "locally_authored": true,
+  "scenario_id_used": false
+}

@@ -1,0 +1,10 @@
+{
+    "skill_id": "S01_O1_C1_Skill_final_Gen_003_L01",
+    "name": "总装战略等待派工 (Final Assembly Strategic Wait)",
+    "baseline_problem": "父代码第46-67行逐机器立即派工，完全未使用 can_strategically_wait 和 next_event，导致即使成品会过早入库产生仓储费也无法等待下一事件。",
+    "modification_site": "在第62行选出 chosen_job 后，插入约15行等待判断逻辑：基于 order_windows 的最小 slack、任务总时间和 next_event.time_gap，当满足 total_time > time_gap 且 min_slack - total_time > 0 且 min_slack - total_time - time_gap >= 0 时，放弃立即派工，让该机器等待下一事件。",
+    "hypothesis": "仅在任务不会因等待而延迟且等待能减少成品仓储时间的情况下保留机器，预计降低 warehouse 成本，同时不产生 delay 罚金。",
+    "avoid_repeat": "与 L01 第2代失败（部装 slack > total_time*2 导致过度等待）本质区别：1）条件改为 min_slack - total_time - time_gap >= 0，直接度量等待后是否延迟；2）仅当立即加工会提前完成时才考虑等待；3）基于订单窗口最小 slack 精确反映紧迫性，避免盲目等待。",
+    "description": "总装派工算子，在继承 SPT 效率优先的基础上，引入有限战略等待：当立即加工会导致成品提前入库且等待下一事件后仍不延迟时，让机器空闲等待下次决策。",
+    "applicable_scenarios": "总装阶段，可战略等待且下一事件时间间隔大于零，任务跨越下一事件且订单 slack 充足。"
+}

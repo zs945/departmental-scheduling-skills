@@ -1,0 +1,17 @@
+{
+  "skill_id": "sub_wait_same_family_observed_demand",
+  "name": "sub_wait_same_family_observed_demand",
+  "role": "sub",
+  "description": "Optionally hold ready subassembly work for an observed busy machine already processing the same product and operation. Compare remaining processing time and avoided setup against current anonymous order demand, due dates, downstream processing and delivery time. Dispatch other work normally. No fixed task, machine, start time, future schedule or physically bound product is required.",
+  "required_state": [
+    "ready_jobs",
+    "current_time",
+    "order_progress",
+    "machine_status"
+  ],
+  "requires_input_profile": "department_v2",
+  "product_attribution": "virtual urgency rank only; physical components and finished-product EDD allocation remain unchanged",
+  "uses_future_schedule": false,
+  "case_specific_identifiers": false,
+  "same_strategy_compact_input_adapter": true
+}

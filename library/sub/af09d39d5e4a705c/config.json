@@ -1,0 +1,10 @@
+{
+    "skill_id": "S02_O1_C2_Skill_sub_Gen_005_L08",
+    "name": "紧急优先加权风险比调度算子",
+    "baseline_problem": "父代码第20-30行 sort 以 total_time 为主键，忽略任务的 slack 和 delay_rate，导致 slack 为负或极小的紧急任务因加工时间长而推迟，增加延迟成本。",
+    "modification_site": "将决策逻辑从“遍历机器，为机器选最短任务”改为“循环选取剩余松弛最小的任务，分配给可用最快机器”；在任务排序中引入 slack 升序为主键，风险比 (delay_rate / min_total_time) 降序为次键，兼顾延期费率与占用时间的权衡。涉及整个第10-34行的重写。",
+    "hypothesis": "优先将最紧急任务分配到最快机器，可大幅降低延迟成本；风险比打破平局，避免高罚金任务等待。预期总延迟成本下降，总成本改善。",
+    "avoid_repeat": "1) 不是单纯增加负 slack 分支（L02 等价），而是彻底改变调度主键，行为必然不同。2) 没有忽略 deadline_state 或 downstream_shortage，不会因缺失字段失败（L03、L09 失败）。3) 未使用全局订单信息，不违反输入约束。4) 没有微调常量或仅改注释。",
+    "description": "算法步骤：1) 从 ready_jobs 中筛选出存在可用未分配机器的候选任务；2) 对每个候选任务，计算其最小可选加工时间 min_time（在当前可用机器中），并以 (slack, -delay_rate/min_time, -downstream_shortage, min_time, job_id) 排序；3) 选择排序最前的任务，将其分配给该任务可选机器中 total_time 最小的机器；4) 标记已用任务和机器，重复直到无候选任务。",
+    "applicable_scenarios": "适用于面向订单装配、多组件齐套、交期紧张且延期费率各异的部装环节，尤其需要避免紧急订单因加工排队而积压的场景。"
+}

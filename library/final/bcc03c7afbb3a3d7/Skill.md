@@ -1,0 +1,1 @@
+Shared final Skill distilled from storage Pareto guides on 9 TRAIN instances. Preloaded state-conditional decision rules; no task/machine/time schedule lookup. Whole-trajectory reproduction not required; contextual failures are router-training evidence.

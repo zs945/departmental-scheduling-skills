@@ -1,0 +1,9 @@
+{
+  "skill_id": "sub_lateness_batch",
+  "name": "sub_lateness_batch",
+  "description": "Exploratory sub machine-job matching: objective=lateness, assignment cardinality=maximum feasible. Uses actual local durations, setup, deadlines and the engine operation graph. This is a selectable alternative, never a router priority.",
+  "objective": "lateness",
+  "cardinality": 0,
+  "locally_authored": true,
+  "scenario_id_used": false
+}

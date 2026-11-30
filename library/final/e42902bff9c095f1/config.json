@@ -1,0 +1,10 @@
+{
+    "skill_id": "S06_O2_C3_Skill_final_Gen_003_L01",
+    "name": "总装尾件齐套加速与慢速保机算子",
+    "baseline_problem": "父代码在fast-retention模式下（第084-095行）仅依据slack排序并将任务分配给最慢机器，未利用order_windows中的product_units和other_product_unready_units识别可立即促成订单交付的尾件任务；同时短暂等待块（第074-076行）未考虑存在此类关键任务的情况，可能导致错失快速完成订单、降低仓储成本的机会。",
+    "modification_site": "在第074行之后引入is_critical_tail函数判定任务是否为订单尾件且其他产品已齐套。在keep_fast分支中，若存在critical_jobs，则先按slack升序分配最快机器生产尾件，再按slack降序分配最慢机器处理剩余任务；若无critical_jobs且time_gap<2.0则返回[]短暂等待。在紧急分支中，排序键调整为(min_slack, 0 if critical else 1, job_id)，使slack相同时尾件优先。",
+    "hypothesis": "通过区分尾件齐套价值，对能立即完成订单的任务优先使用快机器加速生产，可尽早交付订单，缩短成品仓储时间，预期降低warehouse成本；同时保留对非关键任务的慢机器分配和slack安全防护，不增加delay风险。",
+    "avoid_repeat": "不同于Gen2 sub技能因过度等待导致仓储激增的失败模式，本修改不盲目全局等待，而是动态识别关键尾件并立即用快机器生产，主动减少仓储，且仅在无尾件且极短间隔且slack安全时才短暂留空，避免无效空闲；也不通过枚举全局方案引入复杂度，保持决策可解释与高效。",
+    "description": "状态变量：assignable_machines, ready_jobs, can_strategically_wait, next_event。利用order_windows中的product_units和other_product_unready_units判定任务是否为订单尾件（product_units==1且other_product_unready_units==0）。条件分支：(A) 当机器数>任务数且下一事件资源范围为sub或事件类型为Part_Arrival，且所有任务slack>time_gap+worst_tt+1.0时：若存在尾件，则进入尾件优先模式，将尾件按slack升序分配给最快可用机器，剩余任务按slack降序分配给最慢可用机器；若无尾件且time_gap<2.0，则返回[]短暂等待；否则执行fast-retention模式（原逻辑）。(B) 否则进入紧急模式：所有任务按slack升序排列，slack相同时尾件优先，依次分配给最快可用机器。所有分支均使用used_machines/used_jobs去重，同一决策内每台机器和每个任务最多使用一次。",
+    "applicable_scenarios": "适用于总装阶段F机器空闲且任务数少于机器数，下一事件为部装完成或零件到达且间隔短，且所有待处理任务交期充裕的场景；也适用于多任务多机器的一般场景，特别是当某些任务的完成能立即满足整个订单的产品需求时。"
+}

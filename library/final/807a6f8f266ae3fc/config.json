@@ -1,0 +1,5 @@
+{
+  "skill_id": "final_long_work_fast_processing_single",
+  "name": "final_long_work_fast_processing_single",
+  "description": "Dispatch one longest-processing ready job. Choose the fastest processing machine, then the shortest setup among equally fast machines. Leave other machines unassigned."
+}

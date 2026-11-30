@@ -1,0 +1,10 @@
+{
+    "skill_id": "S06_O2_C3_Skill_final_Gen_003_L08",
+    "name": "总装尾件优先紧急派工算子",
+    "baseline_problem": "父代码在紧急优先模式（else分支，第96-98行）中仅以min_slack和job_id排序，未利用order_windows中的product_units信息区分尾件与非尾件。当多个任务slack相近时，无法优先完成接近完整的订单，可能导致订单整体完成延迟，增加成品仓储成本和延期风险。",
+    "modification_site": "在else分支（原第96-98行）的排序键中新增min_product_units作为第二排序键，具体修改为：`order = sorted(ready_jobs, key=lambda j: (min_slack(j), min_product_units(j), str(j['job_id'])))`；并新增辅助函数min_product_units。快速保留分支（keep_fast）和短暂等待逻辑保持不变。",
+    "hypothesis": "在slack相近的情况下优先处理剩余产品单元最少的订单（尾件），能加速订单整体完成，减少成品在仓库的等待时间，预期降低仓储成本和可能的延迟成本，从而使总成本下降。",
+    "avoid_repeat": "与L01成本退化（仓储上升）的区别：L01过早集中同类型任务导致非尾件提前完工等待互补件，本修改仅调整紧急模式下同级排序的次级键，sacred slack的主导地位，不会造成非尾件提前堆积；反而通过优先尾件加速订单交付，缩短成品库存时间，降低仓储。不涉及留空策略变更，不会重复其他分支的固定等待或换模失衡问题。",
+    "description": "状态变量：assignable_machines, ready_jobs, can_strategically_wait, next_event。条件分支：(A) 当机器数>任务数且next_event存在，且其资源范围为sub或Part_Arrival，且所有任务slack > time_gap + worst_tt + 1.0时，若time_gap < 2.0则返回[]短暂等待；(B) 若上述条件满足但time_gap >= 2.0，则进入fast-retention模式（按最不紧急优先，任务分配至高总时间机器）；(C) 否则进入尾件增强的紧急优先模式：按(slack, product_units, job_id)升序分配至最低总时间机器，使得slack相同时尾件优先。所有模式均使用used_machines/used_jobs去重。",
+    "applicable_scenarios": "适用于总装阶段存在多个齐套任务且需要按紧迫度分配的场景，尤其在任务slack接近但订单完成度不同时，可提升接近完成订单的处理优先级。"
+}

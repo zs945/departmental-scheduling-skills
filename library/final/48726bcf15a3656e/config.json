@@ -1,0 +1,10 @@
+{
+    "skill_id": "S06_O2_C3_Skill_final_Gen_003_L09",
+    "name": "总装短暂等待重匹配算子（Short-Wait Rematch for Final Assembly）",
+    "baseline_problem": "父代码第0070-0088行fast-retention模式在机器数大于任务数且下一事件为sub/Part_Arrival且所有任务slack安全时，无条件将任务分配给最慢机器，从未考虑短暂等待以保留快速机器给可能即将到达的紧急尾部任务。这可能导致快速机器被非紧急任务占用，而在紧接的下一次决策中出现紧急任务时被迫使用更慢机器，增加延迟。此外父代码从不返回[]，完全放弃了利用短暂空闲换取更优全局匹配的机会。",
+    "modification_site": "在第0070行keep_fast为True后，新增一个if判断：当next_event.time_gap < 2.0且安全条件已满足时，不分配任何任务，直接返回空列表[]，实现短暂等待；否则继续执行原fast-retention分配逻辑（第0076-0088行）。原else分支（紧急优先分配）保持不变。",
+    "hypothesis": "通过引入极短等待（time_gap < 2.0），保留快速机器给下一事件可能出现的新紧急任务，从而在重匹配时能用更快机器处理紧迫任务，预期降低delay和makespan；同时等待时间受严格slack > time_gap + worst_tt + 1.0和time_gap < 2.0双重防护，不会造成因等待而延期。因为等待之后若不满足条件则立即分配，不会出现连续饥饿。",
+    "avoid_repeat": "1) 不重复L01固定等待：本等待仅在slack充裕且time_gap极小时触发，且安全条件（slack > time_gap + worst_tt + 1.0）严格于L01的固定阈值0.1，不会导致机器长时间完全空闲，避免delay大幅增加；2) 不重复L02-L08行为等价或成本退化：本修改在父代码未进入的真实决策路径上新增了返回空列表的动作，在满足条件的时刻会产生实质动作差异；3) 不重复其他分支对setup的过度偏重：短暂等待决策不读取setup_time，仅基于slack和时间间隔，与换模优化方向脱钩，保持差异化。",
+    "description": "状态变量：assignable_machines, ready_jobs, can_strategically_wait, next_event。条件分支：(A) 当机器数>任务数且next_event存在，且其资源范围为sub或事件类型为Part_Arrival，且所有任务slack > time_gap + worst_tt + 1.0时，若time_gap < 2.0则返回[]进行短暂等待；(B) 若上述条件满足但time_gap >= 2.0，则进入fast-retention模式（按最不紧急优先，任务分配至高总时间机器）；(C) 否则进入紧急优先模式（按最紧急优先，任务分配至最低总时间机器）。所有模式下均使用used_machines/used_jobs去重，且同一决策内每台机器和每个任务最多使用一次。",
+    "applicable_scenarios": "适用于总装阶段F机器数多于当前齐套任务数、下一决策事件来自子装配完成或部件到达且间隔极短（<2.0），且所有候选任务交期极其充裕（slack > time_gap + 最慢总时间 + 1.0）的情形；也适用于常规多机器多任务全局最短总时间匹配。"
+}

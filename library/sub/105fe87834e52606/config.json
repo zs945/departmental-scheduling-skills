@@ -1,0 +1,13 @@
+{
+    "skill_id": "S06_O2_C3_Skill_sub_Gen_009_L02",
+    "name": "单任务安全留空互补件等待算子",
+    "baseline_problem": "父代码第62~64行以 best_score < 0.1 作为留空条件，但第70~103行的全局兜底在 actions 为空时强制派工最高分作业，实际上抵消了留空判断，导致 can_strategically_wait 与 next_event 几乎从未真正产生等待。尤其当仅有一台可分配机器且仅有一个非关键作业时，父代码仍会通过兜底立即派工，错失等待更关键互补件（如零换模同型件或短缺件）的机会，造成不必要的换模与过早库存。",
+    "modification_site": "在父代码第28~29行（can_wait/next_event 解析）之后、第31行（actions = []）之前插入新分支：当 len(assignable_machines)==1 且 len(ready_jobs)==1 时，检查唯一作业的 machine_metrics 中该机器的 setup_time>0、total_time>next_event.time_gap，且 downstream_shortage==0、slack > time_gap + total_time + 1.0；若成立则直接 return []，不进入原动作循环及全局兜底。其余逻辑与父代码完全一致。",
+    "hypothesis": "在唯一机器仅剩一个非关键作业且该作业跨越下一事件、换模不可避免、slack 余量充足的情况下，等待到下一事件可让机器获得一次免费重新决策机会。若互补件到达，可替换为更紧迫或零换模任务，降低换模与延期/仓储成本；若未到达，因 slack 余量充足，仅增加 time_gap 的空闲，不产生延期。预计降低 delay 和 warehouse 分项，净总成本低于父团队 1403.1417。",
+    "avoid_repeat": "不重复 sub L01/L05/L07 的全留空/多任务留空失败：本分支只在 ready_jobs 数量为 1 时等待，不存在其他任务被饿死的问题；且要求 slack > gap+total+1，严格防止延期反弹。不重复 L02 行为等价：此分支在真实场景中一旦出现单任务状态就会返回 []，与父代码的强制派工产生实质动作差异。不重复 L03/L04/L06/L08/L09/L10 的换模下降但仓储/延期上升：本代码不修改通用评分函数，只在极端安全状态下等待，不会牺牲关键路径。不重复 final L06 的 other_product_units 等待失败：不读取 order_windows，仅用本地 slack 安全边界，并限定单作业场景，避免复合订单误判。",
+    "description": "状态变量：can_strategically_wait、next_event.time_gap、assignable_machines 数量、ready_jobs 数量、唯一作业的 machine_metrics[assignable_machine]['setup_time'/'total_time']、downstream_shortage、deadline_state.slack。动作规则：当且仅当上述变量满足安全留空条件时返回 []；否则退化为父代评分+兜底决策。该规则不改造通用排序，仅在极端稀缺场景下启用。",
+    "applicable_scenarios": "适用于子装配部门某一时刻仅剩一台可分配 D 机器、且只有一个非关键（无下游短缺、slack 充裕）待加工任务，且该任务需要换模并会跨越下一事件间隔的局部状态。这类状态常见于批次尾部或互补件即将到达的窗口期。",
+    "addressed_verified_failure": "针对 sub L01（Gen5）验证失败：父代码在单机多任务时强制等待，导致关键 Type1 任务被延误，delay 上升 118.86，总成本退至 1607.64。本代修改将等待限制在仅有一个 ready_job 的极端状态，使任何其他任务不受影响，从而消除该失败机制。",
+    "causal_correction": "原失败因果链为：单机多任务 → 对最高分任务也等待 → 关键任务延迟。本代因果链改为：单机单任务 → 该任务非关键且 slack 安全 → 等待免费决策机会；若互补件未出现，再重新派工并无延期。通过 ready_jobs==1 切断多任务饥饿路径，通过 slack 安全阈值切断延期路径。",
+    "tradeoff_guard": "使用 slack > gap + total_time + 1.0 作为硬性安全边界，确保等待造成的最大时间损失（gap）加上加工时间仍远小于 slack，不会增加 delay。同时仅在 setup_time>0 时等待，避免放弃当前的零换模连续性；若 setup_time==0，立即执行不产生等待收益，维持父代码行为。"
+}

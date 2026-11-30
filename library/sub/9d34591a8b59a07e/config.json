@@ -1,0 +1,10 @@
+{
+    "skill_id": "S07_O3_C1_Skill_sub_Gen_009_L01",
+    "name": "动态切换阈值与负载均衡调度算子",
+    "baseline_problem": "父代码（S07_O3_C1_Skill_sub_Gen_008_L02）第73-91行批量窗口逻辑中，紧急切换条件（第86-88行）仅需 downstream_shortage>0 且 slack<total_time 即标记 urgent_other，导致不必要的类型切换并推高延迟成本至900.22。第94-101行排序键为 (slack, total_time, -shortage, -delay_rate)，在 slack 相同时优先处理时间最短的任务，可能推迟下游短缺任务。第50行的机器循环顺序未考虑负载均衡，可能将紧急任务分配给处理时间较长的机器，加剧延迟。",
+    "modification_site": "1) 在第50行 for 循环前新增机器排序逻辑：计算每台机器对全局 slack 最小任务的最小 total_time，按此升序排列机器，使能快速处理最紧急任务的机器优先选择，实现负载均衡。2) 修改第86-88行紧急切换条件：在原有基础上增加“该非同类型任务的 delay_rate 必须不低于当前同类型任务中的最大 delay_rate”，仅当紧急任务的高延迟风险值得切换时才开放候选集。3) 修改第94-101行排序键为 (slack, -downstream_shortage, total_time, -delay_rate, job_id)，将短缺任务优先于处理时间，更早响应缺件。",
+    "hypothesis": "负载均衡保证最紧急任务由最快机器完成，降低延迟；更严格的切换阈值减少不必要的换模延迟；调整排序键使下游短缺任务在相同松驰下优先生产，减少缺件导致的延误。综合预期延迟成本下降（当前900.22），总成本随之降低。",
+    "avoid_repeat": "与Gen3行为等价不同，本方案改变了排序键和分配顺序；与Gen5成本退化（将 shortage 提升为首键盲目优先）不同，shortage 仅作为第二键，保持 slack 主导；与Gen7成本退化（复杂全局评分公式）不同，保留批量窗口局部决策和简单排序；与Gen8成功但延迟上升不同，通过负载均衡和增强切换条件针对性降低延迟。",
+    "description": "状态变量：每台机器的机器类型由 machine_metrics 中的 setup_time（0表示同类型）推理。决策规则：先对空闲D机器按处理全局最紧急任务的能力排序，然后依次为每台机器分配任务，经支配过滤后，若存在同类型任务则默认限制候选为同类型，除非有非同类型任务同时满足 downstream_shortage>0、slack<total_time 且其 delay_rate 不低于同类型任务最大 delay_rate，此时开放全候选集；最后按 (slack, -shortage, total_time, -delay_rate) 选择任务。",
+    "applicable_scenarios": "适用于多产品类型可切换生产、换模成本显著、且部分产品存在下游缺件紧急度的部装环节，需平衡换模时间、交付风险与机器负载。"
+}

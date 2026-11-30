@@ -1,0 +1,1 @@
+Exploratory sub machine-job matching: objective=material, assignment cardinality=1. Uses actual local durations, setup, deadlines and the engine operation graph. This is a selectable alternative, never a router priority.

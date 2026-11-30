@@ -1,0 +1,10 @@
+{
+    "skill_id": "S06_O2_C3_Skill_delivery_Gen_004_L01",
+    "name": "精准成本最小化配送专家",
+    "baseline_problem": "父代码（第0007~0017行）在比较 total_cost 时使用严格小于，当多个方案总成本完全相同时，会依赖 options 的原始顺序选择第一个，可能错失运输时间更短或运费更低的等价方案。此外，父代码未验证 delivery_options 非空，若空前崩溃会导致仿真中断。",
+    "modification_site": "在第0007行初始化 best_mode_id 为 None，增加空列表检查；在第0015~0017行将 if total_cost < minimum_cost 改为 if total_cost < minimum_cost - 1e-12 以避免浮点精度问题，并加入当 total_cost 与 minimum_cost 差值小于 1e-12 时选择运输时间更短者作为平局规则。",
+    "hypothesis": "通过更精确的浮点比较和明确的平局规则（优先运输时间更短），有望在极端接近的选项中选择更快的方案，可能会微量降低延迟罚金风险，同时空检查防止仿真崩溃，整体总成本不变或略有下降。",
+    "avoid_repeat": "本次修改仅更改配送技能内部的最优方案选择逻辑，未引入任何等待、跨部门协调或仓储估计，不会重复 L02/L03/L06 的仓储成本上升问题；也不依赖 can_strategically_wait 或 next_event，没有违反配送决策无等待的约束；更不会改变事件触发时机，因而行为差异仅体现在平局选择上，不会像 final Gen3 那样行为完全等价。",
+    "description": "接收 order_state（slack, delay_rate）与 delivery_options，对每个选项计算 freight_cost + max(0, transport_time - slack) * delay_rate，选用总成本最小的方案；若多个方案总成本在数值上相等（差异小于 1e-12），则选择运输时间更短的；若 delivery_options 为空，返回 mode_id 为 0（避免崩溃，实际场景非空）。",
+    "applicable_scenarios": "成品齐套等待发货，需要根据当前到交期的剩余时间和单位罚金选择物流方式。"
+}

@@ -1,0 +1,10 @@
+{
+    "skill_id": "S09_O3_C3_Skill_sub_Gen_005_L08",
+    "name": "紧急感知等待调度算子",
+    "baseline_problem": "父代码（第42-57行）对每台D机器无条件按最短总加工时间（total_time）贪心分配任务，完全忽略can_strategically_wait和next_event信息，也未考虑任务的紧急度（slack）和延迟罚金（delay_rate）。这导致1)在非紧急时段仍立即生产，造成不必要的零件积压和仓库成本；2)可能将紧急任务排挤到后面，增加延迟罚金。",
+    "modification_site": "1) 在第27行actions=[]前增加can_strategically_wait与next_event读取，计算time_gap；2) 在机器循环内（原第42行之前）加入紧急检测与等待分支：若所有候选任务downstream_shortage=0且slack>time_gap+2.0，则非最后一台或有已分配时才跳过该机器（等待）；否则按紧急度优先分配；3) 将原排序键（第44-50行）改为优先最小slack、最大delay_rate、最短total_time、job_id；4) 在第58行返回前增加安全网：若循环后actions为空且存在可分配任务，则强制用第一台机器分配最紧急任务。",
+    "hypothesis": "通过显式比较事件间隔与任务紧急度，在slack充裕且无短缺时让部分机器等待，释放机器柔性以响应后续可能出现的紧急任务；同时优先调度slack最小的任务，直接减少延迟罚金。预期主要降低delay成本，并可能因减少非必要加工而降低warehouse成本。",
+    "avoid_repeat": "1) 与代0、L09、L10等物理死锁区别：本逻辑在非紧急时虽可等待，但每轮至少保证一台机器分配（当actions为空时安全网强制分配），事件引擎绝不会因全部停工而耗尽；单机场景下最后一台机器不会等待，直接按紧急度分配。2) 与L06等行为等价区别：采用了新的排序键（优先slack而非total_time）和安全网选择最紧急任务，在slack差异显著时会产生与父代码不同的分配序列，不等价。3) 与L02、L04等成本退化区别：等待条件极为保守（slack>time_gap+2.0且无短缺），且紧急任务始终优先执行，不会因错误等待而导致紧急任务延误。",
+    "description": "状态依赖：依赖can_strategically_wait、next_event.time_gap、任务downstream_shortage与deadline_state.slack。条件分支：当time_gap>0且所有候选任务无短缺、slack>time_gap+2.0时，非最后一台或已有动作则等待；否则按slack升序、delay_rate降序、total_time升序分配。兜底规则：循环后若无任何分配，强制为第一台机器分配最紧急任务。",
+    "applicable_scenarios": "适用于多D部装机器逐步释放、任务紧急度差异较大的场景，尤其当下一事件间隔较短且多数任务缓冲时间充裕时，可避免过早加工非紧急零件，降低延迟与库存成本。"
+}

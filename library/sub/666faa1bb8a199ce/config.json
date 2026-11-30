@@ -1,0 +1,10 @@
+{
+    "skill_id": "S05_O2_C2_Skill_sub_Gen_002_L07",
+    "name": "分段阈值战略等待算子",
+    "baseline_problem": "父代码等待逻辑（第28-70行）仅使用二值判断（全部等待或全部派发），未根据time_gap、换模比例等连续量划分中间区间，导致在中等紧迫度时只能二选一，无法策略性部分留空。",
+    "modification_site": "1) 重写第28-70行等待判断，引入三段阈值：全部等待（all_machines_long_jobs && min_slack>time_gap*2 && time_gap>3.0）、全部派发（min_slack<=time_gap || time_gap<0.5）、部分留空（其余情况）；2) 在第72行前新增作业可派发性筛选（仅部分留空时激活），仅保留在至少一台机器上setup_time<=processing_time或slack<=time_gap*1.5的作业。",
+    "hypothesis": "分段阈值使决策在紧急时全派发、宽松时全等待、中间态时只派发低换模或紧交期作业，让高换模或宽松作业等待，平衡换模成本与延期风险，预期降低换模与延迟分项之和。",
+    "avoid_repeat": "与L01/L04成本退化不同，保留了父代码核心比值排序且未删减字段；与L02/L03/L05/L06等价失败不同，引入了实质性分段与新筛选逻辑，行为必然差异；未复制其他支系公式。",
+    "description": "状态变量：assignable_machines、ready_jobs（补充machine_metrics）、can_strategically_wait、next_event。三段阈值：1) 若all_machines_long_jobs且min_slack>time_gap且time_gap>3.0，全部等待返回[]；2) 若min_slack<=time_gap或time_gap<0.5，全部派发；3) 否则部分留空：仅派发在任一台机器上setup_time<=processing_time或slack<=time_gap*1.5的作业，若无则返回[]。派发阶段按ratio升序、downstream_shortage降序、delay_rate降序排序，为每个作业选择未占用机器中total_time最小者。",
+    "applicable_scenarios": "适用于决策事件频繁、换模时间显著、交期压力中等的部装环节。"
+}

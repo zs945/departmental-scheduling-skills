@@ -1,0 +1,7 @@
+{
+  "skill_id": "pareto_balanced_final_36ba7de8",
+  "name": "pareto_balanced_final_36ba7de8",
+  "description": "Shared final Skill distilled from balanced Pareto guides on 9 TRAIN instances. Preloaded state-conditional decision rules; no task/machine/time schedule lookup. Whole-trajectory reproduction not required; contextual failures are router-training evidence.",
+  "offline_teacher_plan_used_at_runtime": false,
+  "source_scene_restriction": false
+}

@@ -1,0 +1,30 @@
+{
+  "procurement": {
+    "slot": 4,
+    "skill_name": "init_procurement",
+    "routing_id": "39062fa2ccb86c6a",
+    "sha256": "39062fa2ccb86c6a9f0f096910691e14037ed4325e33c854f6a4dd0e4637e16c",
+    "path": "library/procurement/39062fa2ccb86c6a/logic.py"
+  },
+  "sub": {
+    "slot": 19,
+    "skill_name": "Skill_sub_Dispatch_SPT",
+    "routing_id": "b10055e5aacf59af",
+    "sha256": "b10055e5aacf59af3f57f884d4c79706dd6e81a2258b0a86fdbd6ead3a0cdeab",
+    "path": "library/sub/b10055e5aacf59af/logic.py"
+  },
+  "final": {
+    "slot": 9,
+    "skill_name": "Skill_final_Dispatch_SPT",
+    "routing_id": "4dd46a9bde0d0cc6",
+    "sha256": "4dd46a9bde0d0cc67267888190074ea291ac6e455bd4184a6baad3111aaf99cd",
+    "path": "library/final/4dd46a9bde0d0cc6/logic.py"
+  },
+  "delivery": {
+    "slot": 1,
+    "skill_name": "Skill_Delivery_Fastest",
+    "routing_id": "1762a75de57f5482",
+    "sha256": "1762a75de57f5482d34a2a79103d5975fd880489532ab2eabcd2197da8b40565",
+    "path": "library/delivery/1762a75de57f5482/logic.py"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "skill_id": "sub_hold_next_event",
+  "name": "sub_hold_next_event",
+  "description": "Leave all available subassembly machines idle for this event. Reconsider at the next event; the existing conditional auxiliary handles confirmed danger."
+}

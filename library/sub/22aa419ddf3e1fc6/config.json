@@ -1,0 +1,10 @@
+{
+    "skill_id": "S06_O2_C3_Skill_sub_Gen_002_L06",
+    "name": "零换模齐套保护算子",
+    "baseline_problem": "父代码第93~94行按得分降序且得分相同时优先选setup_time小的任务，第96~98行仅在score<0.1时跳过，缺乏对零换模连续加工破坏下游齐套的感知。当某机器存在setup_time==0但downstream_shortage==0的候选项，且同机器存在downstream_shortage>0的任务时，父代码仍会选零换模任务，导致急缺组件延误，可能增加仓储和延期成本。",
+    "modification_site": "在父代码第94行（best_score等赋值）之后、第96行（if can_wait检查）之前插入新分支：当can_wait且next_event存在时，若best候选满足setup_time==0且downstream_shortage==0，且存在其他候选有downstream_shortage>0，且该零换模任务的slack安全（slack > gap + total_time + 1.0），则将best替换为同机器短缺候选中的最高分者；之后仍沿用原score<0.1跳过逻辑。",
+    "hypothesis": "通过优先生产有下游短缺的组件，避免零换模连续加工造成非急需件积压，可降低仓储成本（减少非必要在制品占用缓冲），同时缓解因缺件导致的总装等待，可能小幅降低延期风险。净成本预计低于父团队1199.97。",
+    "avoid_repeat": "与L01/L03/L04/L05的全机器等待不同：本修改仅在存在短缺竞品时切换任务选择，不强制让机器空闲，因此不会延误关键任务。与L02行为等价不同：L02仅处理单机单任务提前返回，本修改作用于多任务场景下的品种选择，产生实质动作差异。",
+    "description": "状态变量：assignable_machines、ready_jobs、can_strategically_wait、next_event.time_gap，每个任务的setup_time、downstream_shortage、deadline_state.slack。规则：每台机器对候选任务按原评分排序后，若最佳候选setup_time==0且downstream_shortage==0，且候选集中存在其他downstream_shortage>0的任务，且该零换模任务的slack > gap+total_time+1.0，则选取最短缺候选中的最高分任务替换最佳；否则维持原选择。之后进入原score<0.1跳过等待逻辑。",
+    "applicable_scenarios": "适用于部装机器面临多个候选任务，其中存在零换模但非短缺的任务，同时也有短缺组件待加工，且零换模任务交期余量充足时，需权衡连续加工收益与齐套风险的状态。"
+}

@@ -1,0 +1,14 @@
+{
+    "skill_id": "DELIVERY_SMART_001",
+    "name": "智能履约配送专家 (Smart Delivery Expert)",
+    "description": "成品下线时触发。接收当前时间、订单交期以及特定订单的多式联运参数矩阵。优先选择能满足交期的最低成本物流方案；若所有方案均不可避免地导致逾期，则强制选择耗时最短的方案以降低逾期惩罚。",
+    "metadata": {
+        "category": "Delivery Operator",
+        "applicable_events": ["Product_Finished"]
+    },
+    "params": {},
+    "io_schema": {
+        "inputs": {"state": "Dict: 包含 current_time, due_date, order_id, delivery_parameters"},
+        "output": "Dict: 选定的配送方案详情(包含 mode_id, time, cost)"
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "skill_id": "S09_O3_C3_Skill_final_Gen_010_L10",
+    "name": "总装加权SPT前瞻派工专家",
+    "baseline_problem": "父代码第46-68行循环派工仅按total_time排序，未使用can_strategically_wait和next_event（原第32-58行无任何相关判断），导致slack充裕且下一事件即将到来时仍强制派工，过早产出成品增加仓储成本；排序未考虑订单紧急度，可能优先加工不紧急但短的任务，加剧紧急订单延误。",
+    "modification_site": "在父代码第46行for machine in assignable_machines:循环内、第55行candidates.sort之前插入战略等待决策分支，并将排序键修改为（紧急标记降序，total_time/(1+max_delay_rate/100)升序，最小slack升序）。",
+    "hypothesis": "通过加权SPT优先处理高delay_rate任务，并在无紧急任务且slack充裕且下一事件间隔小于最短处理时间时留空机器，可减少过早生产带来的仓库成本，并降低紧急订单延误风险。预计总成本降低≥5%，延迟成本降低≥10%。",
+    "avoid_repeat": "与Gen0全堵塞死锁比，每台机器独立判断且仅在安全时留空；与Gen3 L01等价比，紧急定义基于slack与total_time+time_gap比较而非简单的delay_rate>0（所有任务delay_rate>0，旧定义会导致全紧急而等价）；与L09成本退化比，未采用强制派工防死锁，留空条件更严（slack > time_gap+5），排序引入加权SPT，动作序列必然不同；与L07等价比，使用了不同的紧急判定标准，不会等价；其他黑名单案例均未重复。",
+    "description": "为每个就绪任务综合计算订单窗口松弛紧急度（基于slack和delay_rate）及机器处理时间；空闲机器在分配前判断是否值得短暂等待（time_gap<最小total_time且所有slack>time_gap+5且无紧急任务），避免低效占用；任务队列采用动态加权最短处理时间优先（权重与delay_rate成正比）。返回[]表示全部F机器等待下一事件。",
+    "applicable_scenarios": "总装阶段，有多F机器、多齐套任务且需权衡等待收益的场景。"
+}

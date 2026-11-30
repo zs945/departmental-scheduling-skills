@@ -1,0 +1,5 @@
+{
+  "skill_id": "sub_long_work_second_total_single",
+  "name": "sub_long_work_second_total_single",
+  "description": "Dispatch one longest-processing ready job on its second-shortest total-duration eligible machine, preserving the fastest machine for later choices."
+}

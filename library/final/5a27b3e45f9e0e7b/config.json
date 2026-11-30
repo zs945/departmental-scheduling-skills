@@ -1,0 +1,10 @@
+{
+    "skill_id": "S02_O1_C2_Skill_final_Gen_003_L06",
+    "name": "总装支配筛除与紧急加权派工",
+    "baseline_problem": "父代码第24-44行遍历assignable_machines并按机器顺序独立分配，每台机器仅根据自身total_time排序（第33-35行），忽视任务间的全局紧迫性差异，导致延迟成本高达226.97（父团队）。例如，当机器F1和F2可用时，总是选择各自最短总时间任务，可能错过更紧急但总时间稍长的任务。",
+    "modification_site": "替换整个分配循环（第24-44行）为：先对ready_jobs进行支配筛除（基于总时间向量和最小slack），然后构建所有可行(machine, job)对，用加权得分（total_time + max(0,-min_slack)*urgency_weight）排序，最后贪心分配不冲突的对。",
+    "hypothesis": "通过筛除被支配任务（总时间更大且slack更大的任务）并优先分配总时间小且紧急度高的任务，可显著降低延迟成本，预期总成本下降。",
+    "avoid_repeat": "与历史等价失败（L02-L04）的本质区别在于：本策略引入了支配筛除和全局贪心分配，改变了任务选择优先级和机器分配顺序，必然产生不同的动作序列（如F3先于F2获得紧急任务），不会复现父代码的相同派工模式。",
+    "description": "输入assignable_machines与ready_jobs。先计算每个任务的最小slack和每机器总时间向量，筛除被支配任务（若任务A在各机器总时间均≤B且最小slack≤B，且至少一个严格小，则B被筛除）。剩余非支配任务生成所有可行指派对，按评分=total_time + max(0,-min_slack)*20升序，贪心选取不冲突的机器-任务对。返回actions列表。",
+    "applicable_scenarios": "总装阶段多机多任务派工，需权衡加工效率与订单交期。"
+}

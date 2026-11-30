@@ -1,0 +1,10 @@
+{
+    "skill_id": "S07_O3_C1_Skill_sub_Gen_010_L07",
+    "name": "延迟费率加权与前瞻批量调度算子",
+    "baseline_problem": "父代码第043-065行通过全局has_negative_slack切换两套排序键，紧急时仍简单按slack排序，未对高delay_rate任务进行加权；非紧急时也未利用setup_time==0的批量窗口及机器负载平衡，导致高罚金任务延迟增加、频繁换模推高仓储。",
+    "modification_site": "替换第043-065行的has_negative_slack判断和两套排序键，构建统一sort_key：为每个候选对计算紧急度（slack<0时使用-slack*delay_rate），给予批量奖励（setup_time==0优先）并结合机器历史负载；动态更新machine_load。",
+    "hypothesis": "个性化紧急度加权使得高delay_rate的负slack订单关联任务优先加工，减少延迟罚金；非紧急时优先同类型无换模任务形成批量，降低换模累积与仓库持有；负载均衡缩短整体完工时间。预期延迟和仓储成本下降。",
+    "avoid_repeat": "与L05批量优先但忽略紧急度不同，本规则以紧急度为绝对优先；与L06平均处理时间阈值不同，本规则用负slack*delay_rate加权；与L07全局slack排序不同，本规则不使用全局负标志且引入机器负载；与等价失败不同，必然改变任务分配。",
+    "description": "对每个候选对计算紧急度(负slack时加权delay_rate，正slack但有缺件给半权)，再考虑无换模批量奖励、总时间、机器负载等；每次全局选最优对分配并更新负载。",
+    "applicable_scenarios": "适用于存在高延期费率订单、机器换模明显的部装场景，多机并行且任务可跨机分配。"
+}

@@ -1,0 +1,7 @@
+{
+  "skill_id": "pareto_storage_procurement",
+  "name": "pareto_storage_procurement",
+  "description": "Shared procurement Skill distilled from storage Pareto guides on 3 TRAIN instances. Preloaded state-conditional decision rules; no task/machine/time schedule lookup. Whole-trajectory reproduction not required; contextual failures are router-training evidence.",
+  "offline_teacher_plan_used_at_runtime": false,
+  "source_scene_restriction": false
+}

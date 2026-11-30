@@ -1,0 +1,25 @@
+{
+    "skill_id": "S03_O1_C3_Skill_final_Gen_007_L03",
+    "name": "总装全局同步派工 (Final_Assembly_Sync_Dispatch)",
+    "baseline_problem": "父代码行32-68以固定机器顺序遍历，每台机器独立选取本机器上总时间最短的任务（行55-61排序），未考虑全局最优分配，导致在时间22.3555唯一任务Task_4被F1抢占（总时间10.983），而非最慢机器实现同步，以及在22.6时Task_5被F2抢占（总时间11.625）而非更快F4（10.925），造成成品持有时间总和偏高。此外，未使用can_strategically_wait和next_event（行31-45未读取），无法在非尾件单任务时选择适当机器延迟以同步后续任务。",
+    "modification_site": "移除行46-66逐机器循环，替换为基于全局枚举的分配逻辑：(1) 紧急判断：若任一作业slack<0，使用最小化max_completion枚举分配；(2) 单作业分支：根据next_event是否为sub Machine_Finished和是否尾件，决定延时或加速；(3) 多作业分支：枚举排列计算cost_metric=n*max_comp-sum_comp，满足slack-6约束，选cost_metric最小；(4) 任务数多于机器时只分配紧急任务。保留行32-45的best_window定义用于获取slack。新增completion计算及枚举函数。",
+    "hypothesis": "通过单作业合理延迟（如Task_4延时）及多作业全局同步（cost_metric最小化），预计降低总装成品持有时间，减少仓库成本，并可能小幅缩短makespan。预计总成本低于父214.658。",
+    "avoid_repeat": "与L07 Gen3（成本退化，因不当留空延迟所有任务导致交付延迟）不同，本代不进行全局留空，只在单作业非尾件且下事件为sub Machine_Finished时选择较慢机器（非留空），本质是加工延迟而非机器空闲；与L02 Gen6（成本退化，因提前完成非尾件致库存增加）不同，本代单作业延时；与L01/L10死锁不同，无主动留空等待，不会死锁；与L04等价不同，分配结果改变。",
+    "description": "读取assignable_machines, ready_jobs, current_time, can_strategically_wait, next_event。检查slack负值进入紧急最小化max完成时间分配；否则单任务时若下事件为sub Machine_Finished且非尾件则选最慢可行机器，否则选最快；多任务时枚举作业到机器的排列，最小化n*max完成时间 - sum完成时间且满足slack-6约束；任务多于机器时按slack选紧急任务分配。返回机器-作业对列表。",
+    "applicable_scenarios": "总装环节，有后续子装配完成事件时需同步，或需平衡成品库存。",
+    "metadata": {
+        "category": "Dispatching Operator",
+        "applicable_events": [
+            "Machine_Finished",
+            "Part_Arrival"
+        ],
+        "target_stage": "Final_Assembly"
+    },
+    "params": {},
+    "io_schema": {
+        "inputs": {
+            "state": "Dict: 包含 'assignable_machines' 和 'ready_jobs'"
+        },
+        "output": "List[Dict]: 针对总装机器的派工动作列表"
+    }
+}

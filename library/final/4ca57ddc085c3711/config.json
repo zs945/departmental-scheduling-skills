@@ -1,0 +1,10 @@
+{
+    "skill_id": "S06_O2_C3_Skill_final_Gen_003_L08",
+    "name": "订单齐套同步派工算子（Order Completeness Synchronization Dispatcher）",
+    "baseline_problem": "父代码 (行82-95) 在 keep_fast 模式下按最不紧急（最大slack）排序并将任务分配至最慢机器，完全忽略 order_windows 中的 same_product_ready_units、other_product_ready_units 等齐套进度信息。当订单内不同产品完成度差异大时，完成度高的产品被延后，导致已完工成品等待未完工部分，增加仓储成本。",
+    "modification_site": "修改第82-95行的 fast-retention 分配块，替换为基于订单完成比例调整的紧急性排序，并改用最快可用机器分配，同时保留第75-76行的短暂等待逻辑。",
+    "hypothesis": "在安全条件下，通过对订单完成比例低的任务施加有效 slack 放大，使其排序靠后，优先处理完成比例高的任务，促进订单同步完工，减少成品等待库存，从而降低仓库成本；且不增加延期风险（仅在所有任务安全时启用），预期总成本低于父团队1201.75。",
+    "avoid_repeat": "1) 不重复 L02/L05/L06/L07 等“换模下降但仓储上升”失败：本修改不追求换模优化，通过齐套同步直接约束过早完工存储，避免连续加工破坏齐套；2) 不重复 L01/L03/L04 行为等价：新排序键和分配逻辑在 keep_fast 触发时产生实质不同动作（优先快机器处理高完成度任务）；3) 不设置固定等待或硬阈值：等待条件沿用父代码安全约束；4) 不固定机器或任务序列，所有决策依据实时 order_windows 状态。",
+    "description": "状态变量：assignable_machines, ready_jobs, can_strategically_wait, next_event。计算每个任务最急窗口的 slack 和订单完成比例（completion_ratio = (same_product_ready + other_product_ready) / (product_units + other_product_units)）。若所有任务安全 (slack > time_gap + worst_tt + 1.0)且time_gap<2.0，返回[]短暂等待；否则若安全，按 adjusted_slack = slack * (1 + 2.0 * (1-completion_ratio)) 升序排序，依次分配当前最快可用F机器；若存在不安全任务，仍使用原始 slack 升序并分配最快机器（紧急优先）。同一决策内每机器每任务最多使用一次。",
+    "applicable_scenarios": "适用于总装F机器数多于或等于齐套任务数、下一事件为子装配完成或零件到达且所有候选任务交期充裕的情形，尤其当订单内不同产品齐套进度差异明显时，通过调整生产次序减少成品等待，以降低仓储成本。"
+}

@@ -1,0 +1,10 @@
+{
+    "skill_id": "S09_O3_C3_Skill_final_Gen_008_L03",
+    "name": "总装负Slack禁止等待加权紧急度派工算子",
+    "baseline_problem": "父代码(S09_O3_C3_Skill_final_Gen_003_L08)在等待逻辑(60-74行)中使用的松弛阈值`max_total+time_gap+5.0`过于宽松，导致在slack仅为中等(如60)时也触发多台机器等待，仅保留一台工作，牺牲并行能力，最终交付时出现负slack和延迟罚金；任务排序(77-83行)以total_time为主键，未优先考虑负slack和高delay_rate，可能推迟高惩罚任务。",
+    "modification_site": "1)在等待条件(原60-74行)中增加负slack检查：若任一候选任务的best_window slack≤0则禁止等待；将松弛阈值从`max_total+time_gap+5.0`改为`max_total*8+time_gap`，大幅提高等待门槛；2)替换原按total_time为主的排序键(77-83行)为多级紧急度键：(is_urgent, slack, -delay_rate, total_time, job_id)，使负slack任务优先并按高delay_rate短工时排序；3)安全网(90-103行)排序同步采用新键。行为与原父代码不等价。",
+    "hypothesis": "通过禁止负slack等待、提高正slack等待门槛减少非必要等待，提升并行度以缩短makespan，减少整体延迟；紧急度排序优先处理高惩罚任务，进一步降低延迟罚金。预计延迟成本降低>10%，总成本降低>2%。",
+    "avoid_repeat": "与L03行为等价区别：实质改变了阈值和排序键，行为必然不同；与L02成本退化区别：等待逻辑未完全移除而是提高门槛，且引入负slack强制禁止，不会盲目等待；与L06成本退化区别：排序综合考虑slack、delay_rate和total_time，而非仅按total_time；与L09/L10死锁/退化区别：保留安全网和非最后一台强制分配机制，无死锁风险。",
+    "description": "综合订单窗口slack、delay_rate和加工时间构建加权评分；负slack任务禁止等待并赋予最高优先级；正slack任务只有在全部slack > max_total*8+time_gap且非最后一台且已存在动作时才短暂等待，其余情况立即分配。安全网确保至少一个任务分配。",
+    "applicable_scenarios": "总装阶段存在齐套任务，部分任务slack紧张(负值)而其他slack充裕；需平衡机器并行度与等待柔性以降低延迟和总成本。"
+}

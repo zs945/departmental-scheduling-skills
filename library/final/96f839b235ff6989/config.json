@@ -1,0 +1,10 @@
+{
+    "skill_id": "S05_O2_C2_Skill_final_Gen_005_L05",
+    "name": "齐套感知总装派工 (Final Assembly Completeness-Aware)",
+    "baseline_problem": "父代码（logic.py 第54-60行）仅按total_time升序排列候选任务，完全不区分任务完成后是否能使订单齐套（other_product_units>0），也未利用上下文的can_strategically_wait和next_event信息（第46-66行），导致机器可能被长时间占用在无法立即发运的任务上，错过空闲窗口去加速真正瓶颈订单。",
+    "modification_site": "在logic.py第55-60行，修改candidates.sort的排序键为：(min_other_units, total_time_on_machine, min_slack, -max_delay_rate, min_product_units, job_id)，优先选择能最快使订单齐套的任务；在第46行循环内，于排序后选取chosen_job后（约第62行后），插入等待判断：若can_strategically_wait为真、任务min_other_units>0、且该任务在机器上的完成时间超过next_event.time、且任务关联的最小slack > next_event.time_gap，则跳过该机器分配（continue），保留机器到下一事件。",
+    "hypothesis": "预期通过优先分配能直接促成整单齐套的任务（other_units=0），减少关键路径上的等待；对非齐套任务，若下一事件即将发生且任务时间跨过事件点，则暂缓分配以保留机器灵活性，从而降低订单延迟罚金。总延迟罚金预计下降，仓储成本可能略微变化但总成本降低。",
+    "avoid_repeat": "区别于L01的等价修改：L01的等待条件过于严格（要求完成时间<=下一事件时间且slack>=0且下游短缺为0），导致从未触发；本条件使用完成时间>下一事件时间作为触发，并仅当slack大于时间间隙才等待，且优先other_units排序，可改变派工序列。区别于L02-L06的等价/退化修改：未改变主排序或增加无关阈值。不同于L03/L04的退化：本逻辑不盲目等待，仅在任务时间长且不紧急且不齐套时暂缓。",
+    "description": "在总装阶段，当多个F机器可用时，对每台机器，按以下优先级选择任务：1) other_product_units最小的窗口（优先完成能直接齐套的任务）；2) 预计总时间（processing+setup）最短；3) slack最小（最紧急）；4) delay_rate最大；5) product_units最少；6) job_id作为最终打破。在分配前，若存在下一事件且任务不齐套且任务完成时间将跨过下一事件且slack充足，则保留该机器不分配，等待下一事件后重新评估。",
+    "applicable_scenarios": "总装部门，多台F机器可用，存在多个待加工总装任务，任务关联订单窗口的other_product_units可区分是否齐套。"
+}

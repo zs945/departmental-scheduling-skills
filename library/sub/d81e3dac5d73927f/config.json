@@ -1,0 +1,10 @@
+{
+    "skill_id": "S09_O3_C3_Skill_sub_Gen_002_L07",
+    "name": "分段阈值留空调度算子",
+    "baseline_problem": "父代码（logic.py）完全未使用接口中的can_strategically_wait和next_event（原行32-58循环内无任何相关判断），导致在任何时刻都强制立即派工，无法在非紧急且即将发生新事件时让机器战略留空。这会造成不必要的提前开工，增加在制品库存成本和后续换模冲突，推高总成本。",
+    "modification_site": "在父代码第41行（candidates排序前）插入决策分支：根据候选任务的紧急程度（downstream_shortage>0、slack<0或delay_rate>0）划分紧急/非紧急任务；若无紧急任务且can_strategically_wait为真且next_event.time_gap小于当前机器最短任务total_time，且所有候选slack均大于time_gap+5时，对该机器执行留空（continue跳过派工），否则按紧急优先、综合排序派出任务。同时将原单一排序键（仅total_time）替换为复合键（短缺>0、slack、delay_rate、total_time）。",
+    "hypothesis": "通过分段阈值有条件地留空非紧急机器，可减少不必要加工导致的仓库积压成本，同时为后续可能出现的紧急任务保留机器，降低延期费；保留紧急任务强制派工机制可避免死锁。预计总成本中的warehouse与delay两项均将下降。",
+    "avoid_repeat": "与L01/L02/L03失败的区别：本规则不仅基于时间间隙，还要求所有候选slack>gap+5才留空，且仅当无任何紧急任务（短缺/负slack/正罚金）时才允许留空，即使留空也是每台独立判断，不会命令全部机器必须等待，避免了旧尝试中因永久等待或缓冲区死锁导致的失败。与L04/L05成本退化的区别：使用更保守的安全边际（slack>gap+5），仅当极度安全才留空，杜绝了盲目等待带来的延迟费恶化。与L06行为等价区别：本算子引入事件时间与紧急度判断，显著改变原SPT行为，不可能等价。",
+    "description": "遍历可分配D机器，对每台收集候选任务；将任务分为紧急（短缺>0或slack<0或delay_rate>0）和非紧急；若无紧急任务且有下一事件且时间间隔小于机器上最短任务总时间且所有候选slack均充裕（>gap+5），则留空该机器；否则立即派工：优先从紧急池选择，排序键为(-downstream_shortage, slack, -delay_rate, total_time, job_id)；未分配的任务重新进入待选池。",
+    "applicable_scenarios": "适用于机器资源有限、下游装配对组件齐套敏感且事件间隔可变的部装环节，尤其在换模成本高且提前开工易导致仓库堆积的场景中，通过智能留空平衡占用与等待成本。"
+}

@@ -1,0 +1,10 @@
+{
+    "skill_id": "S09_O3_C3_Skill_sub_Gen_005_L09",
+    "name": "非紧急部分等待最小任务派发算子",
+    "baseline_problem": "父代码（第42-57行）无条件按总时间最短贪心派工，完全不使用 can_strategically_wait 和 next_event，导致非紧急任务立即生产，增加仓库持有和换模成本，且可能阻碍后续紧急任务响应。",
+    "modification_site": "在第39行遍历机器之前插入整体紧急度评估（基于 shortage、slack、total_time 与 time_gap），并分支为：若任务不紧急且等待有利，则仅全局选择总时间最短的机器-任务对派发，其余机器显式留空；否则维持全部分派但优化排序优先级（shortage > slack > total_time > -delay_rate）。",
+    "hypothesis": "对非紧急任务采用部分等待策略，可减少过早生产引起的仓库积压，同时保留机器应对紧急任务的柔性，降低换模次数和延迟风险，预期降低 warehouse 和 delay 成本分项，从而降低总成本。",
+    "avoid_repeat": "与 L09/L10 死锁不同：本规则始终在任务存在且条件满足时至少分配一台机器，不会导致全部空闲；与 L06/L08 等价不同：首次引入留空行为（只派一台），必然产生不同调度；与 L05 成本退化不同：仅在 slack 充裕且间隔短时等待，紧急或短缺立即全派；与 L01-L04 等错误均无重合。",
+    "description": "状态变量：assignable_machines, ready_jobs, current_time, can_strategically_wait, next_event(含 time_gap)。分支1：若有短缺任务或不可等待或机器≤1或无 slack，执行全部分派，排序键为(shortage与否, slack升序, total_time升序, -delay_rate降序)。分支2：当无短缺、可等待、time_gap>0、机器≥2且最宽松 slack 超过 safety_margin(max(5, max_total_time*0.5)) 且 time_gap<max_total_time*0.2 时，执行部分等待：计算全局总时间最小的机器-任务对，仅返回该动作，其余机器留空。",
+    "applicable_scenarios": "适用于部装任务多为非紧急、换模成本高、事件间隔短的生产环境，且下游无短缺时的库存优化。"
+}

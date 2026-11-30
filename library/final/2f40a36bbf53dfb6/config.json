@@ -1,0 +1,15 @@
+{
+    "skill_id": "DISPATCH_FINAL_SPT_001",
+    "name": "总装效率派工专家 (Final Assembly SPT)",
+    "description": "专用于【总装阶段】的效率导向派工算子。专门接管总装机器（F系列），从齐套任务中挑选总装任务，并按照最短加工时间（SPT）优先分配，以最大化总装吞吐量，快速产出成品。",
+    "metadata": {
+        "category": "Dispatching Operator",
+        "applicable_events": ["Machine_Finished", "Part_Arrival"],
+        "target_stage": "Final_Assembly"
+    },
+    "params": {},
+    "io_schema": {
+        "inputs": {"state": "Dict: 包含 'idle_machines' 和 'ready_jobs'"},
+        "output": "List[Dict]: 针对总装机器的派工动作列表"
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "skill_id": "S08_O3_C2_Skill_final_Gen_009_L04",
+    "name": "总装近事件快速机优选 (Final Imminent Fastest)",
+    "baseline_problem": "父代码第0046-0066行 for machine in assignable_machines 严格按传入机器顺序执行 SPT 局部选择，未读取 can_strategically_wait 与 next_event（第0001-0068行无这两个字段）。在 time=43.955 的实测状态中，assignable_machines=['F1','F2','F4']，F1 的 total_time=3.333 被先选走，而 F2 的 total_time=2.5 更快；由于 next_event.time_gap=0.908 极近，慢机器占用的额外 0.833 时间直接拖后完工，增加 makespan/delay 风险。",
+    "modification_site": "在第0027行 actions=[] 之前解析 can_strategically_wait/next_event 并计算 time_gap；新增 imminent 分支：当 time_gap<=1.0 且机器数>1 时，按各机器候选最快 total_time 升序重排 machines 列表，随后原有机器循环与 SPT 排序保持不变。仅触发于下一事件极近状态，不改变其他状态。",
+    "hypothesis": "下一事件极近（time_gap<=1.0）时，任何已选任务都无法在下一事件前完成，保留机器顺序不再有保护未来机会的作用；此时优先使用最快机器可减少总占用时间，直接降低 makespan 与 delay 成本，且不增加 warehouse（未引入等待）。预计 delay/makespan 分项下降，总成本低于 6156.6167。",
+    "avoid_repeat": "不重复 L01/L03/L06 delay_up_net_worse：任何状态都至少返回一个动作（除非无机器/无任务），绝不返回 [] 战略等待，且不引入 urgent 宽泛排序；不重复 L07 物理死锁：无全留空分支；不重复 L04 行为等价：time=43.955 会从 F1 改派 F2，动作签名不同；不重复 L08 无净收益：存在可验证的净成本来源（缩短总占用 0.833），且该分支只在 time_gap<=1.0 时触发，避免 L03 在 time=32.044（gap=1.044）误用快机导致后续 Task36 延误的反噬。",
+    "description": "状态变量：time_gap、machine_fastest。条件分支：若 next_event.time_gap<=1.0，按最快候选机器重排；否则保持原机器顺序。动作规则：每台机器上继续使用 total_time + best_window 的 SPT 选择，确保机器和任务不重复。",
+    "applicable_scenarios": "适用于 final 阶段机器空闲且下一事件在 1 个时间单位内到达的紧邻决策点；在其他常规间隔下保持父代码行为，避免干扰已证明有效的资源保留。"
+}

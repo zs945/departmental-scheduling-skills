@@ -1,0 +1,10 @@
+{
+    "skill_id": "S08_O3_C2_Skill_sub_Gen_010_L08",
+    "name": "同刻采购事件防重复等待部装算子",
+    "baseline_problem": "父代码（S08_O3_C2_Skill_sub_Gen_008_L05）第0036-0054行的稀缺机器留空分支在 time_gap<1.0 时，即使下一事件与当前同刻（time_gap==0.0）且事件类型为 Part_Arrival/procurement_arrival，仍可能留空唯一机器。在 time=9.0 的真实状态中，D4 唯一空闲，ready_jobs 仅 Task_4_Type2_Op6，父代码连续两次返回 []，造成同一可执行任务在同一时刻被重复等待，机器空转 11.455 时间单位，未产生任何新任务信息，降低资源利用率并可能延迟下游齐套。",
+    "modification_site": "在父代码第0036行 if 条件内部新增禁止等待条件：当 next_event 的 event_type 为 \"Part_Arrival\" 且 resource_scope 为 \"procurement_arrival\" 且 time_gap <= 0.0 时，跳过留空分支（即不执行 continue），使该机器正常进入排序派工；其余逻辑不变。",
+    "hypothesis": "消除同一时刻采购到货事件下的重复等待，让唯一机器立即加工当前唯一可执行任务，可提高部装资源利用率，使 Task_4 提前 11.455 时间单位完工，可能降低下游短缺和总装等待，进而降低 delay 或 warehouse 成本；由于该任务 slack 非常充裕且 shortage=0，提前完工不会增加延期风险。预计总成本低于父团队的 6156.616666666667，delay 分项不上升。",
+    "avoid_repeat": "不重复 L04 行为等价：本修改在 time=9.0 会产生派工动作，与父代码的 wait 不同，动作签名改变；不重复 L08 等成本无净收益：我们提供了净成本来源（提前利用空闲机器 11.455，减少资源空转），而非仅在分项间搬移；不重复 L07 物理死锁：仅取消一个特定条件下的等待，任何状态都仍有正常派工或安全留空，不会产生空动作导致死锁；不重复 L05/L06 delay_up_net_worse：等待的取消只针对 slack 充裕、shortage=0 的任务，且不引入新的紧迫优先偏置，避免延期上升。",
+    "description": "状态变量：assignable_machines、ready_jobs、can_strategically_wait、next_event.time_gap/event_type/resource_scope。动作规则：先计算全局压力 beta；对每台机器筛出候选；若唯一空闲机器且 time_gap<1.0，先检查是否属于“同刻采购到货事件”（time_gap<=0.0 且 next_event 为 Part_Arrival/procurement_arrival），若是则不再留空，否则继续原有紧急/零换模检查；随后按父代码 get_score 排序取最优任务派工。每步只派一个动作，保证机器和任务不重复。",
+    "applicable_scenarios": "适用于当前只有一台 D 机器空闲、下一事件为同时刻采购到货事件、且当前存在可立即执行任务但库存压力低的部装决策状态。"
+}

@@ -1,0 +1,10 @@
+{
+    "skill_id": "S02_O1_C2_Skill_final_Gen_006_L09",
+    "name": "总装紧急订单风险最小化派工专家 (Final Assembly Critical Slack Dispatch)",
+    "baseline_problem": "父代码（行24-44）以机器为外层循环，对每台机器独立选择其候选任务中 total_time 最小的任务，排序键（行33-39）仅将 order_windows 中的 slack 等信息作为平局键，未优先考虑任务紧急程度，也未评估任务在不同机器上对订单延迟风险的差异，导致紧急任务可能因耗时稍长而被推迟或分配到慢机器，推高了延迟成本。",
+    "modification_site": "删除 for machine 循环及后续的机器中心候选排序逻辑（行24-44），改为：1）为每个任务从 order_windows 中提取最小 slack 值及对应的 delay_rate；2）对待分配任务按 slack 升序、-delay_rate 降序排列；3）依次处理每个任务，对于该任务，遍历当前可用机器，计算预期延迟成本（max(0, total_time - slack) * delay_rate），选择成本最小的机器；平局时选 total_time 最小，再平局选机器 ID 字典序最小；4）分配后记录任务和机器，从可用集合中移除。",
+    "hypothesis": "通过优先调度松弛时间最小的订单的任务，并为其选择预期延迟成本最低的机器，可大幅减少紧急订单的延迟；同时 slack 充足的任务若分配到较慢机器也不会产生延迟，预期总成本下降，尤其是延迟分项显著降低。由于任务依然尽快分配，仓储和 makespan 成本可能微增但在可接受范围内。",
+    "avoid_repeat": "本方案与 L01/L03/L04/L05/L06/L08/L09 的行为等价失败有本质区别：这些失败均未改变外层循环结构或主要排序键，仅调整平局键或窗口提取，最终产生了相同指派。本方案完全重构为任务优先分配，并引入显式延迟成本计算，必然产生不同的机器-任务对。与 L02/L07 的成本退化失败不同：本方案没有盲目追求最快或忽略紧急度，而是平衡了紧急度和完成时间，通过对每个任务计算各机器的延迟成本来最小化风险，不会导致整体退化。所有代码健壮，无语法错误，不会导致代码失败。",
+    "description": "状态变量：skill_state 中的 assignable_machines 和 ready_jobs。条件分支：1) 从每个任务的 order_windows 提取最小 slack 及对应 delay_rate；2) 若无窗口，则视为无风险（slack=inf, delay_rate=0）。动作规则：1) 按 slack 升序排列待派工任务；2) 对每个任务，筛选当前可用机器中可加工的机器；3) 计算每台候选机器的预期延迟成本 = max(0, total_time - slack) * delay_rate；4) 选择成本最小的机器，平局选 total_time 最小，再平局选机器编号字典序最小；5) 更新已用机器和任务，生成动作。返回 List[Dict] 每项含 'machine' 和 'job_id'。",
+    "applicable_scenarios": "总装阶段 F 机器派工，尤其当订单延期费率较高且任务 slack 差异显著时，可显著降低延迟成本。"
+}

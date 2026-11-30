@@ -1,0 +1,10 @@
+{
+    "skill_id": "S02_O1_C2_Skill_sub_Gen_002_L10",
+    "name": "紧急优先最速机分配算子",
+    "baseline_problem": "父代码第10-34行对 assignable_machines 进行顺序遍历，为每个机器独立贪心选择候选任务中 total_time 最短者，导致首次决策中 Task_1_Type0_Op4 被分配给 D1（total_time=14.47）而非 D4（total_time=10.63），加工时间额外增加约36%，该任务完工滞后可能引起下游总装饥饿和延迟成本上升，同时后续决策中 D4 被闲置或低效利用。",
+    "modification_site": "重构第10-34行循环逻辑：不再按机器顺序遍历，改为对 ready_jobs 按紧急程度（slack 升序、delay_rate 降序、downstream_shortage 降序）排序，然后针对每个任务从未使用的 assignable_machines 中选择对该任务 total_time 最小的机器，实现任务驱动的机器分配。",
+    "hypothesis": "通过确保每个任务都分配至当前可用最速机器，并优先处理 slack 小、短缺多的紧急任务，可缩短关键路径完工时间，减少下游总装等待，预计延迟成本分项下降，推动总成本降低。",
+    "avoid_repeat": "与父团队行为不等价（首次任务分配机器由 D1 改为 D4）；没有退化成本（强制使用对每个任务最快的空闲机器）；没有忽略关键字段（排序中显式使用 downstream_shortage）；没有采用纯按机器顺序的贪心或仅总时间排序的逻辑。",
+    "description": "将 ready_jobs 按照紧急度（slack 越小越紧急，delay_rate 越大越紧急，downstream_shortage 越大越紧急）排序，依次为每个任务从未使用的机器中挑选 total_time 最小的机器，同一机器或任务不重复使用。",
+    "applicable_scenarios": "适用于多任务可同时分配、机器效率差异化明显且下游有不同紧急程度的部装调度场景，尤其当传统机器顺序贪心容易导致任务错配高效机器时。"
+}

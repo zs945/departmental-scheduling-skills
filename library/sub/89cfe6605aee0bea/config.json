@@ -1,0 +1,9 @@
+{
+  "skill_id": "sub_wait_next_event",
+  "name": "sub_wait_next_event",
+  "description": "Exploratory sub machine-job matching: objective=wait, assignment cardinality=1. Uses actual local durations, setup, deadlines and the engine operation graph. This is a selectable alternative, never a router priority.",
+  "objective": "wait",
+  "cardinality": 1,
+  "locally_authored": true,
+  "scenario_id_used": false
+}
